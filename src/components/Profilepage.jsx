@@ -10,8 +10,6 @@ import { MdOutlineCalendarToday } from "react-icons/md";
 import { MdOutlineLocationOn } from "react-icons/md";
 import { MdOutlineFavoriteBorder } from "react-icons/md";
 import { MdOutlineFavorite } from "react-icons/md";
-import { MdOutlineLock } from "react-icons/md";
-import { MdOutlineNotificationsNone } from "react-icons/md";
 import { MdOutlineLogout } from "react-icons/md";
 import { MdOutlineBarChart } from "react-icons/md";
 import { MdOutlineShoppingBag } from "react-icons/md";
@@ -21,6 +19,7 @@ import { MdOutlineSecurity } from "react-icons/md";
 import { MdOutlineSupportAgent } from "react-icons/md";
 import { MdOutlineReportProblem } from "react-icons/md";
 import { MdClose } from "react-icons/md";
+import { useCart } from "../context/CartContext";
 
 const BASE_API = "https://mediumorchid-rhinoceros-818505.hostingersite.com";
 const ORDERS_API = `${BASE_API}/orders/get-user-order`;
@@ -30,7 +29,9 @@ const FAVORITES_API = `${BASE_API}/favourites/my-favorites`;
 const SERVICE_REQUESTS_API = `${BASE_API}/service-request/reqeust-by-id`;
 
 const ProfilePage = () => {
+
   const navigate = useNavigate();
+  const { clearCartOnLogout } = useCart();
   const [user, setUser] = useState(null);
   const [activeTab, setActiveTab] = useState("profile"); // "profile" | "bookings" | "wishlist" | "issues"
   const [bookings, setBookings] = useState([]);
@@ -205,9 +206,10 @@ const ProfilePage = () => {
   }, [activeTab, user]);
 
   const handleLogout = () => {
-    localStorage.removeItem("user");
-    navigate("/login", { replace: true });
-  };
+  clearCartOnLogout(); // cart erased only on logout
+  localStorage.removeItem("user");
+  navigate("/login", { replace: true });
+};
 
   const handleFormChange = (e) => {
     const { name, value } = e.target;

@@ -1,4 +1,10 @@
-import React, { createContext, useState, useContext, useEffect } from "react";
+import React, {
+  createContext,
+  useState,
+  useContext,
+  useEffect,
+  useCallback,
+} from "react";
 
 const CartContext = createContext();
 
@@ -10,28 +16,126 @@ export const useCart = () => {
   return context;
 };
 
+/* ---------- storage helpers ---------- */
+
+const GUEST_KEY = "cart_guest";
+const LEGACY_KEY = "cart"; // your old single-cart key
+
+// Cart key depends on the logged-in user: cart_10, cart_11 ...
+const getCartKey = () => {
+  try {
+    const user = JSON.parse(localStorage.getItem("user"));
+    const id = user?.id ?? user?.userId;
+    return id ? `cart_${id}` : GUEST_KEY;
+  } catch {
+    return GUEST_KEY;
+  }
+};
+
+const readCart = (key) => {
+  try {
+    const data = JSON.parse(localStorage.getItem(key));
+    return Array.isArray(data) ? data : [];
+  } catch (err) {
+    console.error("Failed to parse saved cart:", err);
+    localStorage.removeItem(key); // drop corrupted data instead of crashing
+    return [];
+  }
+};
+
+const writeCart = (key, items) => {
+  try {
+    localStorage.setItem(key, JSON.stringify(items));
+  } catch (err) {
+    console.error("Failed to save cart:", err);
+  }
+};
+
+// Initial load (runs once). Also migrates the old "cart" key if present.
+const loadInitialCart = () => {
+  const key = getCartKey();
+  let items = readCart(key);
+
+  if (items.length === 0) {
+    const legacy = readCart(LEGACY_KEY);
+    if (legacy.length > 0) {
+      items = legacy;
+      writeCart(key, legacy);
+    }
+  }
+  localStorage.removeItem(LEGACY_KEY);
+
+  return items;
+};
+
+/* ---------- provider ---------- */
+
 export const CartProvider = ({ children }) => {
-  const [cartItems, setCartItems] = useState([]);
+  const [cartKey, setCartKey] = useState(getCartKey);
+  const [cartItems, setCartItems] = useState(loadInitialCart);
   const [isCartOpen, setIsCartOpen] = useState(false);
 
-  // Load cart from localStorage on mount
+  // Save cart whenever it changes (survives refresh / closing the tab)
   useEffect(() => {
-    try {
-      const savedCart = localStorage.getItem("cart");
-      if (savedCart) setCartItems(JSON.parse(savedCart));
-    } catch (err) {
-      console.error("Failed to parse saved cart:", err);
-      localStorage.removeItem("cart"); // drop corrupted data instead of crashing
+    writeCart(cartKey, cartItems);
+  }, [cartItems, cartKey]);
+
+  // Call right AFTER login (after localStorage "user" is set).
+  // Loads that user's saved cart and merges any guest cart into it.
+  const refreshCartUser = useCallback(() => {
+    const newKey = getCartKey();
+    let items = readCart(newKey);
+
+    if (newKey !== GUEST_KEY) {
+      const guestItems = readCart(GUEST_KEY);
+
+      if (guestItems.length > 0) {
+        const merged = [...items];
+
+        guestItems.forEach((g) => {
+          const existing = merged.find((m) => m._id === g._id);
+          if (existing) {
+            existing.quantity += g.quantity;
+          } else {
+            merged.push(g);
+          }
+        });
+
+        items = merged;
+        localStorage.removeItem(GUEST_KEY);
+      }
     }
+
+    setCartKey(newKey);
+    setCartItems(items);
   }, []);
 
-  // Save cart to localStorage whenever it changes
-  useEffect(() => {
-    localStorage.setItem("cart", JSON.stringify(cartItems));
-  }, [cartItems]);
+  // Call on LOGOUT. This is the only place the saved cart is erased.
+  const clearCartOnLogout = useCallback(() => {
+    localStorage.removeItem(cartKey);
+    localStorage.removeItem(GUEST_KEY);
+    setCartItems([]);
+    setCartKey(GUEST_KEY);
+    setIsCartOpen(false);
+  }, [cartKey]);
 
-  // ✅ FIX: products use `id` (not `_id`), and we now accept the selected
-  // `attribute` (color variant) so attributeId is never null.
+  // Keep other browser tabs in sync when the user logs in/out there
+  useEffect(() => {
+    const onStorage = (e) => {
+      if (e.key === "user") {
+        const newKey = getCartKey();
+        setCartKey(newKey);
+        setCartItems(readCart(newKey));
+      }
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
+
+  /* ---------- cart actions ---------- */
+
+  // products use `id` (not `_id`), and we accept the selected `attribute`
+  // (color variant) so attributeId is never null.
   // A composite `_id` (productId-attributeId) uniquely identifies each
   // cart line, so two different colors of the same saree stay separate.
   const addToCart = (product, quantity = 1, attribute = null) => {
@@ -60,9 +164,9 @@ export const CartProvider = ({ children }) => {
         return [
           ...prevItems,
           {
-            _id: cartLineId,       // unique per product+color variant
-            productId,             // real product id, sent to order API
-            attributeId,           // ✅ real attribute id, sent to order API
+            _id: cartLineId, // unique per product+color variant
+            productId, // real product id, sent to order API
+            attributeId, // real attribute id, sent to order API
             name: product.name,
             price,
             image,
@@ -77,7 +181,9 @@ export const CartProvider = ({ children }) => {
 
   // Remove item from cart (by composite _id)
   const removeFromCart = (cartLineId) => {
-    setCartItems((prevItems) => prevItems.filter((item) => item._id !== cartLineId));
+    setCartItems((prevItems) =>
+      prevItems.filter((item) => item._id !== cartLineId)
+    );
   };
 
   // Update item quantity (by composite _id)
@@ -93,7 +199,7 @@ export const CartProvider = ({ children }) => {
     );
   };
 
-  // Clear entire cart
+  // Empties the cart (e.g. after order success). Does NOT log the user out.
   const clearCart = () => setCartItems([]);
 
   // Get total price
@@ -120,6 +226,8 @@ export const CartProvider = ({ children }) => {
         getCartCount,
         toggleCart,
         setIsCartOpen,
+        refreshCartUser,
+        clearCartOnLogout,
       }}
     >
       {children}

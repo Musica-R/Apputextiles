@@ -1,4 +1,3 @@
-import React from "react";
 import { useCart } from "../context/CartContext";
 import "../styles/Cart.css";
 import { Link, useNavigate } from "react-router-dom";

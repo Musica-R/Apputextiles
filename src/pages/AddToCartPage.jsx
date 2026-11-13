@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useCart } from "../context/CartContext";
 import "../styles/Checkout.css";
 import Cart from "../components/Cart";
@@ -7,14 +7,19 @@ import PaymentButton from "../components/PaymentButton";
 
 const ORDER_API = "https://mediumorchid-rhinoceros-818505.hostingersite.com/orders/create-order";
 const WHATSAPP_NUMBER = "918610766168";
+const REDIRECT_SECONDS = 5;
 
 export default function Addtocart() {
-    const { cartItems, getCartTotal } = useCart();
+    const { cartItems, getCartTotal, clearCart } = useCart();
 
     const [paymentMethod, setPaymentMethod] = useState("COD");
     const [paidOrder, setPaidOrder] = useState(null);
     const [submitting, setSubmitting] = useState(false);
     const [errorMsg, setErrorMsg] = useState("");
+
+    // Order success popup
+    const [orderPopup, setOrderPopup] = useState(null); // { orderNumber, total, whatsappMessage }
+    const [countdown, setCountdown] = useState(REDIRECT_SECONDS);
 
     const [form, setForm] = useState({
         name: "",
@@ -133,14 +138,46 @@ export default function Addtocart() {
         );
     };
 
+    // Show the success popup (message & total are captured now, before the form resets)
+    const showOrderSuccess = (apiResponse, whatsappMessage) => {
+        setOrderPopup({
+            orderNumber: apiResponse?.data?.orderNumber ?? "",
+            total: apiResponse?.data?.grandTotal ?? getCartTotal().toFixed(2),
+            whatsappMessage,
+        });
+        setCountdown(REDIRECT_SECONDS);
+        resetCheckout();
+        clearCart(); // order placed, so empty the cart (user stays logged in)
+    };
+
+    // Navigate to WhatsApp (used by countdown end + "Open WhatsApp now" button)
+    const goToWhatsApp = (message) => {
+        window.location.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    };
+
+    // Countdown -> redirect to WhatsApp after 5 seconds
+    useEffect(() => {
+        if (!orderPopup) return;
+
+        if (countdown <= 0) {
+            const msg = orderPopup.whatsappMessage;
+            setOrderPopup(null);
+            goToWhatsApp(msg);
+            return;
+        }
+
+        const timer = setTimeout(() => setCountdown((c) => c - 1), 1000);
+        return () => clearTimeout(timer);
+    }, [orderPopup, countdown]);
+
     const placeCODOrder = async () => {
         if (!validateForm()) return;
         setSubmitting(true);
         setErrorMsg("");
         try {
-            await sendOrderToBackend();
-            sendToWhatsApp(buildWhatsAppMessage(null));
-            resetCheckout();
+            const apiResponse = await sendOrderToBackend();
+            const whatsappMessage = buildWhatsAppMessage(null);
+            showOrderSuccess(apiResponse, whatsappMessage);
         } catch (err) {
             setErrorMsg("Couldn't save your order. Please try again.");
         } finally {
@@ -157,9 +194,9 @@ export default function Addtocart() {
         setSubmitting(true);
         setErrorMsg("");
         try {
-            await sendOrderToBackend();
-            sendToWhatsApp(buildWhatsAppMessage(paidOrder));
-            resetCheckout();
+            const apiResponse = await sendOrderToBackend();
+            const whatsappMessage = buildWhatsAppMessage(paidOrder);
+            showOrderSuccess(apiResponse, whatsappMessage);
         } catch (err) {
             setErrorMsg("Payment succeeded but saving the order failed. Please contact support with your Payment ID.");
         } finally {
@@ -271,6 +308,57 @@ export default function Addtocart() {
                     </div>
                 </div>
             </div>
+
+            {/* ORDER SUCCESS POPUP */}
+            {orderPopup && (
+                <div className="oc-overlay" role="dialog" aria-modal="true" aria-labelledby="oc-title">
+                    <div className="oc-popup">
+                        <div className="oc-check">
+                            <svg viewBox="0 0 52 52" className="oc-check-svg" aria-hidden="true">
+                                <circle className="oc-check-circle" cx="26" cy="26" r="24" fill="none" />
+                                <path className="oc-check-mark" fill="none" d="M14 27l8 8 16-17" />
+                            </svg>
+                        </div>
+
+                        <h3 id="oc-title" className="oc-title">Order Created Successfully!</h3>
+                        <p className="oc-text">
+                            Thank you for your order. Redirecting you to WhatsApp to confirm.
+                        </p>
+
+                        <div className="oc-details">
+                            {orderPopup.orderNumber && (
+                                <div className="oc-detail-row">
+                                    <span>Order No.</span>
+                                    <strong>{orderPopup.orderNumber}</strong>
+                                </div>
+                            )}
+                            <div className="oc-detail-row">
+                                <span>Total</span>
+                                <strong>₹{orderPopup.total}</strong>
+                            </div>
+                        </div>
+
+                        <p className="oc-countdown">
+                            Redirecting in <span>{countdown}</span>s
+                        </p>
+
+                        <div className="oc-progress">
+                            <div className="oc-progress-bar" />
+                        </div>
+
+                        <button
+                            className="oc-btn"
+                            onClick={() => {
+                                const msg = orderPopup.whatsappMessage;
+                                setOrderPopup(null);
+                                goToWhatsApp(msg);
+                            }}
+                        >
+                            Open WhatsApp now
+                        </button>
+                    </div>
+                </div>
+            )}
 
             <Cart />
             {/* <MobileArrow /> */}

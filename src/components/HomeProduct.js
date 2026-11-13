@@ -52,18 +52,20 @@ const IMG = {
 //   { id: 10, name: "Sapphire Blue Silk Saree", price: "₹14,599", image: IMG.saree10 },
 // ];
 
-/* Static "Shop By Occasion" — 10 items */
+/* Static "Shop By Occasion" — 10 items
+   `to` = the route each card opens.
+   Items 1–5 (sarees) -> /product, items 6–10 (jewelry) -> /jew */
 const productss = [
-  { id: 1, name: "Maternity Wear", image: IMG.occ1 },
-  { id: 2, name: "Wedding Collection", image: IMG.occ2 },
-  { id: 3, name: "Office Wear", image: IMG.occ3 },
-  { id: 4, name: "Party Wear Sarees", image: IMG.occ4 },
-  { id: 5, name: "Festive Edit", image: IMG.occ5 },
-  { id: 6, name: "Engagement Special", image: IMG.occ6 },
-  { id: 7, name: "Everyday Jewelry", image: IMG.occ7 },
-  { id: 8, name: "Earrings", image: IMG.occ8 },
-  { id: 9, name: "Bridal Jewelry", image: IMG.occ9 },
-  { id: 10, name: "Statement Necklaces", image: IMG.occ10 },
+  { id: 1, name: "Maternity Wear", image: IMG.occ1, to: "/product" },
+  { id: 2, name: "Wedding Collection", image: IMG.occ2, to: "/product" },
+  { id: 3, name: "Office Wear", image: IMG.occ3, to: "/product" },
+  { id: 4, name: "Party Wear Sarees", image: IMG.occ4, to: "/product" },
+  { id: 5, name: "Festive Edit", image: IMG.occ5, to: "/product" },
+  { id: 6, name: "Engagement Special", image: IMG.occ6, to: "/jew" },
+  { id: 7, name: "Everyday Jewelry", image: IMG.occ7, to: "/jew" },
+  { id: 8, name: "Earrings", image: IMG.occ8, to: "/jew" },
+  { id: 9, name: "Bridal Jewelry", image: IMG.occ9, to: "/jew" },
+  { id: 10, name: "Statement Necklaces", image: IMG.occ10, to: "/jew" },
 ];
 
 /* Feature strip content */
@@ -247,7 +249,7 @@ const HomeProduct = () => {
         </Link>
       </div> */}
 
-      {/* Shop By Occasion — 10 items */}
+      {/* Shop By Occasion — 10 items (1–5 -> /product, 6–10 -> /jew) */}
       <div className="wrap">
         <div className="section-heading">
           <span className="eyebrow">Curated Edits</span>
@@ -271,7 +273,7 @@ const HomeProduct = () => {
                   className="product-image"
                 />
                 <div className="hover-overlay">
-                  <Link to="/product">
+                  <Link to={item.to}>
                     <button className="view-product-btn">View Product</button>
                   </Link>
                 </div>
@@ -382,7 +384,7 @@ const HomeProduct = () => {
             <span className="banner-eyebrow">Indian</span>
             <h3>Jewelry</h3>
             <p>Jhumkas, necklaces and more to elevate your style.</p>
-            <Link to="/product" className="banner-btn">
+            <Link to="/jew" className="banner-btn">
               Discover
             </Link>
           </div>

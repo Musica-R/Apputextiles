@@ -36,34 +36,43 @@ const heroSlides = [
   }
 ];
 
-/* ===== SHOP-BY-CATEGORY IMAGES (Unsplash — free to use) ===== */
+/* ===== SHOP-BY-CATEGORY IMAGES (Unsplash — free to use) =====
+   `to` = the route each category opens.
+   Sarees -> /product, Earrings & Fine Jewelry -> /jew */
 const categories = [
   {
     name: "Silk Sarees",
+    to: "/product",
     src: "https://images.unsplash.com/photo-1609748340041-f5d61e061ebc?auto=format&fit=crop&w=300&h=300&q=80",
   },
   {
     name: "Banarasi Sarees",
+    to: "/product",
     src: "https://images.unsplash.com/photo-1610030469668-8e9f641aaf27?auto=format&fit=crop&w=300&h=300&q=80",
   },
   {
     name: "Bridal Sarees",
+    to: "/product",
     src: "https://images.unsplash.com/photo-1679006831648-7c9ea12e5807?auto=format&fit=crop&w=300&h=300&q=80",
   },
   {
     name: "Earrings",
+    to: "/jew",
     src: "https://images.unsplash.com/photo-1680968921717-4abbbe793bb3?auto=format&fit=crop&w=300&h=300&q=80",
   },
   {
     name: "Designer Sarees",
+    to: "/product",
     src: "https://images.unsplash.com/photo-1615886753866-79396abc446e?auto=format&fit=crop&w=300&h=300&q=80",
   },
   {
     name: "Kanjivaram Silk",
+    to: "/product",
     src: "https://images.unsplash.com/photo-1727430228383-aa1fb59db8bf?auto=format&fit=crop&w=300&h=300&q=80",
   },
   {
     name: "Fine Jewelry",
+    to: "/jew",
     src: "https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?auto=format&fit=crop&w=300&h=300&q=80",
   }
 ];
@@ -125,7 +134,7 @@ export default function MainHero() {
 
                     <div className="main-hero-actions">
                       <Link to="/product" className="btn-primary">Shop Now</Link>
-                      <a href="/jew" className="btn-secondary">Explore Jewelry</a>
+                      <Link to="/jew" className="btn-secondary">Explore Jewelry</Link>
                     </div>
 
                     <div className="hero-trust">
@@ -165,7 +174,7 @@ export default function MainHero() {
         <div className="category-grid">
           {categories.map((cat) => (
             <Link
-              to="/product"
+              to={cat.to}
               className="category-item"
               key={cat.name}
             >

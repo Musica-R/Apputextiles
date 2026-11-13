@@ -5,6 +5,7 @@ import "../styles/Loginpage.css";
 import { handleLoginError, handleRegisterError } from "../Lottie/helper";
 import loginImg from "../assets/logi.png";
 import { PiFlowerLotusThin } from "react-icons/pi";
+import { useCart } from "../context/CartContext";
 
 const API_URL = process.env.REACT_APP_API_URL;
 
@@ -56,6 +57,7 @@ const IconEye = ({ off }) => (
 const LoginPage = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const { refreshCartUser } = useCart();
   const redirectTo = location.state?.from || "/profile";
 
   const [isSignup, setIsSignup] = useState(false);
@@ -73,6 +75,7 @@ const LoginPage = () => {
   };
 
   /* ---------------- LOGIN ---------------- */
+
   const handleLogin = async (e) => {
     e.preventDefault();
 
@@ -86,6 +89,8 @@ const LoginPage = () => {
 
       const user = res.data.data;
       localStorage.setItem("user", JSON.stringify(user));
+
+      refreshCartUser(); // load this user's saved cart + merge guest cart
 
       alert("Login successful 🎉");
       resetForm();
@@ -143,7 +148,7 @@ const LoginPage = () => {
           <div className="lav-card-logo-row">
             <span className="lav-card-logo-line" />
             <span className="lav-card-logo-circle">
-             <PiFlowerLotusThin className="lotus" />
+              <PiFlowerLotusThin className="lotus" />
             </span>
             <span className="lav-card-logo-line" />
           </div>
@@ -206,12 +211,12 @@ const LoginPage = () => {
                     <IconEye off={showPassword} />
                   </button>
                 </label>
-               
+
                 <button type="submit" className="lav-submit-btn">
                   <IconLock /> Sign Up
                 </button>
               </form>
-                <br />
+              <br />
               <p className="lav-login-toggle-text">
                 Already have an account?{" "}
                 <span onClick={() => setIsSignup(false)} className="lav-login-color">
