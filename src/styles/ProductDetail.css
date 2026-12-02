@@ -1,22 +1,22 @@
 /* ============================================================
-   Lavanya Trends — Product Detail
-   A quiet, editorial layout built for the saree itself: a large
+   Blue Star Mens Wear — Product Detail
+   A quiet, editorial layout built for the shirt itself: a large
    uninterrupted photograph, a serif title with room to breathe,
    and information laid out as a simple list rather than boxes.
    ============================================================ */
 
-@import url("https://fonts.googleapis.com/css2?family=Marcellus&family=Poppins:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
 
 :root {
-  --ink: #2a2118;
-  --ink-soft: #6b5c4f;
-  --stone: #a99c8c;
-  --paper: #fffaf4;
-  --paper-deep: #f4ead9;
-  --maroon: #8b1e3f;
-  --maroon-deep: #6e1731;
-  --gold: #c9a24d;
-  --hairline: #e7dac6;
+  --ink: #111111;
+  --ink-soft: #6b665f;
+  --stone: #a8a196;
+  --paper: #faf7f2;
+  --paper-deep: #f1ebe3;
+  --maroon: #111111;
+  --maroon-deep: #000000;
+  --gold: #b8895f;
+  --hairline: #e6ddd0;
   --success: #2e7d32;
   --warning: #a9701f;
   --danger: #a53a3a;
@@ -43,7 +43,7 @@
   text-align: center;
   color: var(--ink-soft);
   padding: 5rem 0;
-  font-family: "Poppins", sans-serif;
+  font-family: "Inter", sans-serif;
 }
 
 .product-detail-back-btn {
@@ -51,7 +51,7 @@
   color: var(--ink-soft);
   border: none;
   padding: 0;
-  font-family: "Poppins", sans-serif;
+  font-family: "Inter", sans-serif;
   font-size: 0.9rem;
   font-weight: 500;
   cursor: pointer;
@@ -104,7 +104,7 @@
   top: 20px;
   left: 0;
   padding: 0.5rem 1.1rem 0.5rem 1rem;
-  font-family: "Poppins", sans-serif;
+  font-family: "Inter", sans-serif;
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -132,7 +132,7 @@
 }
 
 .product-detail-shipping-note {
-  font-family: "Poppins", sans-serif;
+  font-family: "Inter", sans-serif;
   font-size: 0.8rem;
   color: var(--ink-soft);
   margin: -0.9rem 0 1.4rem;
@@ -186,7 +186,7 @@
 }
 
 .product-detail-category {
-  font-family: "Poppins", sans-serif;
+  font-family: "Inter", sans-serif;
   font-size: 0.8rem;
   font-weight: 500;
   color: var(--maroon);
@@ -194,7 +194,7 @@
 }
 
 .product-detail-title {
-  font-family: "Marcellus", serif;
+  font-family: "Playfair Display", serif;
   font-size: 2.4rem;
   font-weight: 400;
   color: var(--ink);
@@ -219,14 +219,14 @@
 }
 
 .rating-number {
-  font-family: "Poppins", sans-serif;
+  font-family: "Inter", sans-serif;
   font-size: 0.85rem;
   color: var(--ink-soft);
   margin-left: 0.5rem;
 }
 
 .product-detail-color-label {
-  font-family: "Poppins", sans-serif;
+  font-family: "Inter", sans-serif;
   font-size: 0.9rem;
   color: var(--ink-soft);
   margin: 0 0 1.1rem;
@@ -238,7 +238,7 @@
 }
 
 .product-detail-description {
-  font-family: "Poppins", sans-serif;
+  font-family: "Inter", sans-serif;
   color: var(--ink-soft);
   line-height: 1.7;
   font-size: 0.95rem;
@@ -259,7 +259,7 @@
 }
 
 .product-detail-price {
-  font-family: "Marcellus", serif;
+  font-family: "Playfair Display", serif;
   font-size: 2.1rem;
   font-weight: 400;
   color: var(--maroon);
@@ -267,14 +267,14 @@
 }
 
 .product-detail-price-original {
-  font-family: "Poppins", sans-serif;
+  font-family: "Inter", sans-serif;
   font-size: 1.05rem;
   color: var(--stone);
   text-decoration: line-through;
 }
 
 .product-detail-discount-badge {
-  font-family: "Poppins", sans-serif;
+  font-family: "Inter", sans-serif;
   background: none;
   border: 1px solid var(--gold);
   color: var(--maroon-deep);
@@ -294,7 +294,7 @@
 
 .product-detail-spec-row {
   margin: 0;
-  font-family: "Poppins", sans-serif;
+  font-family: "Inter", sans-serif;
   font-size: 0.88rem;
   color: var(--ink-soft);
   display: flex;
@@ -315,7 +315,7 @@
 
 /* Stock indicator */
 .product-detail-stock {
-  font-family: "Poppins", sans-serif;
+  font-family: "Inter", sans-serif;
   font-size: 0.85rem;
   font-weight: 500;
   color: var(--success);
@@ -372,7 +372,7 @@
 }
 
 .product-detail-quantity label {
-  font-family: "Poppins", sans-serif;
+  font-family: "Inter", sans-serif;
   font-weight: 500;
   font-size: 0.9rem;
   color: var(--ink);
@@ -411,7 +411,7 @@
 }
 
 .qty-value {
-  font-family: "Poppins", sans-serif;
+  font-family: "Inter", sans-serif;
   font-weight: 600;
   font-size: 1rem;
   min-width: 24px;
@@ -426,7 +426,7 @@
   border: none;
   padding: 1rem 2rem;
   border-radius: 4px;
-  font-family: "Poppins", sans-serif;
+  font-family: "Inter", sans-serif;
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
@@ -454,7 +454,7 @@
 }
 
 .product-detail-related-title {
-  font-family: "Marcellus", serif;
+  font-family: "Playfair Display", serif;
   font-size: 1.4rem;
   font-weight: 400;
   color: var(--ink);
@@ -462,7 +462,7 @@
 }
 
 .product-detail-related-loading {
-  font-family: "Poppins", sans-serif;
+  font-family: "Inter", sans-serif;
   color: var(--stone);
   font-size: 0.9rem;
 }
@@ -515,7 +515,7 @@
   left: 8px;
   background: var(--ink);
   color: #fff;
-  font-family: "Poppins", sans-serif;
+  font-family: "Inter", sans-serif;
   font-size: 0.62rem;
   font-weight: 600;
   letter-spacing: 0.03em;
@@ -524,7 +524,7 @@
 }
 
 .product-detail-related-name {
-  font-family: "Poppins", sans-serif;
+  font-family: "Inter", sans-serif;
   font-size: 0.85rem;
   color: var(--ink);
   font-weight: 500;
@@ -534,7 +534,7 @@
 }
 
 .product-detail-related-price {
-  font-family: "Poppins", sans-serif;
+  font-family: "Inter", sans-serif;
   font-size: 0.85rem;
   color: var(--maroon);
   font-weight: 600;
@@ -610,4 +610,53 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
   }
+}
+/* ---- Shirt info: sizes + sleeve chips ---- */
+.product-detail-shirt-info {
+  margin: 14px 0 6px;
+  padding: 14px 16px;
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.shirt-info-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.shirt-info-label {
+  min-width: 56px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.shirt-info-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.shirt-chip {
+  min-width: 42px;
+  padding: 6px 12px;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--ink);
+  border-radius: 6px;
+}
+
+.shirt-chip.wide {
+  padding: 6px 14px;
 }

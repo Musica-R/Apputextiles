@@ -6,7 +6,7 @@ import Cart from "../components/Cart";
 import PaymentButton from "../components/PaymentButton";
 
 const ORDER_API = "https://mediumorchid-rhinoceros-818505.hostingersite.com/orders/create-order";
-const WHATSAPP_NUMBER = "918610766168";
+const WHATSAPP_NUMBER = "919994976200";
 const REDIRECT_SECONDS = 5;
 
 export default function Addtocart() {
@@ -103,8 +103,8 @@ export default function Addtocart() {
 
     const buildWhatsAppMessage = (paymentInfo) => {
         let message = paymentInfo
-            ? `*PAID ORDER RECEIVED*\n\n`
-            : `*NEW COD ORDER*\n\n`;
+            ? `*PAID ORDER RECEIVED — Blue Star Mens Wear*\n\n`
+            : `*NEW COD ORDER — Blue Star Mens Wear*\n\n`;
 
         if (paymentInfo) {
             message += `*Payment ID:* ${paymentInfo.razorpay_payment_id}\n`;

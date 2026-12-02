@@ -11,7 +11,7 @@
     font-family: "Playfair Display", serif;
     font-style: italic;
     letter-spacing: 1px;
-    color: #8b1e3f;
+    color: #111111;
 }
 
 .checkout-grid {
@@ -40,7 +40,7 @@
     font-family: "Playfair Display", serif;
     font-style: italic;
     letter-spacing: 1px;
-    color: #8b1e3f;
+    color: #111111;
 }
 
 .checkout-form input,
@@ -98,7 +98,7 @@
 .whatsapp-btn {
     width: 100%;
     padding: 14px;
-    background: #8b1e3f;
+    background: #111111;
     color: #fff;
     font-size: 16px;
     border: none;
@@ -109,7 +109,7 @@
 }
 
 .whatsapp-btn:hover:not(:disabled) {
-    background: #b32e56;
+    background: #8a5a3b;
 }
 
 .whatsapp-btn:disabled {
@@ -163,7 +163,7 @@
 .summary-item-subtotal {
     font-size: 14px;
     font-weight: 600;
-    color: #8b1e3f;
+    color: #111111;
     white-space: nowrap;
 }
 
@@ -188,7 +188,7 @@
     font-weight: bold;
     font-family: "Playfair Display", serif;
     font-style: italic;
-    color: #8b1e3f;
+    color: #111111;
 }
 
 /* ===== Order Success Popup (oc- prefix) ===== */
@@ -251,7 +251,7 @@
     font-style: italic;
     letter-spacing: 1px;
     font-size: 22px;
-    color: #8b1e3f;
+    color: #111111;
 }
 
 .oc-text {
@@ -262,7 +262,7 @@
 }
 
 .oc-details {
-    background: #faf5f7;
+    background: #f9f6f1;
     border-radius: 10px;
     padding: 12px 14px;
     margin-bottom: 18px;
@@ -279,7 +279,7 @@
 }
 
 .oc-detail-row strong {
-    color: #8b1e3f;
+    color: #111111;
     word-break: break-all;
     text-align: right;
 }
@@ -294,7 +294,7 @@
     display: inline-block;
     min-width: 14px;
     font-weight: bold;
-    color: #8b1e3f;
+    color: #111111;
 }
 
 .oc-progress {
@@ -308,7 +308,7 @@
 .oc-progress-bar {
     height: 100%;
     width: 100%;
-    background: #8b1e3f;
+    background: #111111;
     border-radius: 999px;
     transform-origin: left;
     animation: oc-shrink 5s linear forwards;

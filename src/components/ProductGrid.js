@@ -4,12 +4,13 @@ import { useSearch } from "../context/SearchContext";
 import "../styles/ProductGrid.css";
 import Loader from "./Loader";
 import { useNavigate } from "react-router-dom";
+import { BANNER_IMG } from "../data/images";
 
 const PRICE_PRESETS = [
-  { label: "Under ₹999", min: 0, max: 999 },
-  { label: "₹999 - ₹2999", min: 999, max: 2999 },
-  { label: "₹2999 - ₹5999", min: 2999, max: 5999 },
-  { label: "Above ₹5999", min: 5999, max: Infinity },
+  { label: "Under ₹499", min: 0, max: 499 },
+  { label: "₹499 - ₹999", min: 499, max: 999 },
+  { label: "₹999 - ₹1499", min: 999, max: 1499 },
+  { label: "Above ₹1499", min: 1499, max: Infinity },
 ];
 
 const API_URL = process.env.REACT_APP_API_URL || "https://mediumorchid-rhinoceros-818505.hostingersite.com";
@@ -21,6 +22,10 @@ const SORT_OPTIONS = [
   { value: "price_high", label: "Price: High to Low" },
   { value: "discount", label: "Highest Discount" },
 ];
+
+/* Shirt sizes and sleeve styles sold by Blue Star Mens Wear */
+const SHIRT_SIZES = ["36", "38", "40", "42", "44"];
+const SLEEVE_OPTIONS = ["Half Sleeve", "Full Sleeve"];
 
 const CATEGORY_VISIBLE_LIMIT = 6;
 const PAGE_SIZE = 12;
@@ -85,6 +90,8 @@ const ProductGrid = ({ onViewDetails }) => {
   const [selectedSubcategoryId, setSelectedSubcategoryId] = useState("All");
   const [selectedColor, setSelectedColor] = useState("All");
   const [selectedFabrics, setSelectedFabrics] = useState([]);
+  const [selectedSizes, setSelectedSizes] = useState([]);
+  const [selectedSleeves, setSelectedSleeves] = useState([]);
 
   const [showAllCategories, setShowAllCategories] = useState(false);
   const [fabricOpen, setFabricOpen] = useState(false);
@@ -276,6 +283,20 @@ const ProductGrid = ({ onViewDetails }) => {
     setPage(1);
   };
 
+  const toggleSize = (size) => {
+    setSelectedSizes((prev) =>
+      prev.includes(size) ? prev.filter((x) => x !== size) : [...prev, size]
+    );
+    setPage(1);
+  };
+
+  const toggleSleeve = (sleeve) => {
+    setSelectedSleeves((prev) =>
+      prev.includes(sleeve) ? prev.filter((x) => x !== sleeve) : [...prev, sleeve]
+    );
+    setPage(1);
+  };
+
   const applyPreset = (preset) => {
     setMinInput("");
     setMaxInput("");
@@ -321,6 +342,8 @@ const ProductGrid = ({ onViewDetails }) => {
     setSelectedSubcategoryId("All");
     setSelectedColor("All");
     setSelectedFabrics([]);
+    setSelectedSizes([]);
+    setSelectedSleeves([]);
     setPriceRange(null);
     setActivePreset(null);
     setMinInput("");
@@ -419,6 +442,33 @@ const ProductGrid = ({ onViewDetails }) => {
         selectedFabrics.length === 0 ||
         selectedFabrics.some((f) => name.includes(f.toLowerCase()) || desc.includes(f.toLowerCase()));
 
+      // Sleeve: matches the sleeve field if the API sends one, otherwise
+      // the words "half sleeve" / "full sleeve" in the name or description.
+      const matchSleeve =
+        selectedSleeves.length === 0 ||
+        selectedSleeves.some((sl) => {
+          const key = sl.toLowerCase();
+          const short = key.split(" ")[0]; // "half" | "full"
+          return (
+            name.includes(key) ||
+            desc.includes(key) ||
+            (product.attributes || []).some((a) =>
+              String(a.sleeve || a.sleeveType || "").toLowerCase().includes(short)
+            )
+          );
+        });
+
+      // Size: matches the size field on any variant (e.g. "40").
+      const matchSize =
+        selectedSizes.length === 0 ||
+        (product.attributes || []).some((a) =>
+          selectedSizes.some((sz) =>
+            String(a.size ?? "")
+              .split(/[^0-9]+/)
+              .includes(sz)
+          )
+        );
+
       const matchSearch =
         !search || name.includes(search) || desc.includes(search);
 
@@ -430,6 +480,8 @@ const ProductGrid = ({ onViewDetails }) => {
         matchSubcategory &&
         matchColor &&
         matchFabric &&
+        matchSleeve &&
+        matchSize &&
         matchSearch &&
         matchPrice
       );
@@ -465,6 +517,8 @@ const ProductGrid = ({ onViewDetails }) => {
     selectedSubcategoryId,
     selectedColor,
     selectedFabrics,
+    selectedSizes,
+    selectedSleeves,
     searchTerm,
     priceRange,
     sortBy,
@@ -491,8 +545,8 @@ const ProductGrid = ({ onViewDetails }) => {
       <div className="saree-banner">
         <img
           className="banner-image"
-          src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=1920&auto=format&fit=crop"
-          alt="Premium saree collection"
+          src={BANNER_IMG.page}
+          alt="Men's shirt collection"
           loading="eager"
         />
         <div className="banner-overlay" />
@@ -500,11 +554,11 @@ const ProductGrid = ({ onViewDetails }) => {
           <p className="banner-breadcrumb">
             <span>Home</span>
             <span className="crumb-sep">›</span>
-            <span className="crumb-current">Sarees</span>
+            <span className="crumb-current">Shirts</span>
           </p>
-          <h1 className="banner-title">Premium Saree Collection</h1>
+          <h1 className="banner-title">Men's Shirt Collection</h1>
           <p className="banner-subtitle">
-            Discover our handpicked range of exquisite sarees for every occasion.
+            Half sleeve and full sleeve shirts in sizes 36 to 44 — Blue Star Mens Wear by Appu Textiles.
           </p>
         </div>
       </div>
@@ -574,6 +628,40 @@ const ProductGrid = ({ onViewDetails }) => {
               {priceError && <p className="price-error">{priceError}</p>}
             </div>
 
+            {/* Sleeve Type */}
+            <div className="filter-block">
+              <p className="filter-block-title">Sleeve Type</p>
+              <div className="category-checkbox-list">
+                {SLEEVE_OPTIONS.map((sl) => (
+                  <label key={sl} className="category-checkbox">
+                    <input
+                      type="checkbox"
+                      checked={selectedSleeves.includes(sl)}
+                      onChange={() => toggleSleeve(sl)}
+                    />
+                    <span>{sl}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+
+            {/* Size */}
+            <div className="filter-block">
+              <p className="filter-block-title">Size</p>
+              <div className="price-presets">
+                {SHIRT_SIZES.map((sz) => (
+                  <button
+                    key={sz}
+                    type="button"
+                    className={`preset-btn ${selectedSizes.includes(sz) ? "active" : ""}`}
+                    onClick={() => toggleSize(sz)}
+                  >
+                    {sz}
+                  </button>
+                ))}
+              </div>
+            </div>
+
             {/* Categories */}
             <div className="filter-block">
               <p className="filter-block-title">Categories</p>
@@ -585,7 +673,7 @@ const ProductGrid = ({ onViewDetails }) => {
                       checked={selectedCategoryId === category.id}
                       onChange={() => handleCategorySelect(category.id)}
                     />
-                    <span>{category.id === "All" ? "All Sarees" : category.name}</span>
+                    <span>{category.id === "All" ? "All Shirts" : category.name}</span>
                   </label>
                 ))}
               </div>
@@ -643,7 +731,7 @@ const ProductGrid = ({ onViewDetails }) => {
           <div className="shop-main">
             <div className="shop-main-header">
               <div>
-                <h2 className="shop-title">All Sarees</h2>
+                <h2 className="shop-title">All Shirts</h2>
                 <p className="shop-count">
                   {total > 0
                     ? `Showing ${rangeStart}–${rangeEnd} of ${total} products`

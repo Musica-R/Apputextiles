@@ -40,7 +40,7 @@
   min-height: 90vh;
 }
 
-/* Image fills the slide completely, framed to keep the FULL saree drape
+/* Image fills the slide completely, framed to keep the FULL shirt
    in view (head-to-hem) rather than cropping at the waist */
 .main-slide img {
   position: absolute;
@@ -53,17 +53,17 @@
 }
 
 /* ===== GRADIENT OVERLAY — dark on the right where the copy sits,
-   clear on the left where the model/saree is, like the reference ===== */
+   clear on the left where the model/shirt is, like the reference ===== */
 .hero-overlay {
   position: absolute;
   inset: 0;
   z-index: 1;
   background: linear-gradient(
     100deg,
-    rgba(20, 4, 10, 0) 0%,
-    rgba(20, 4, 10, 0.05) 40%,
-    rgba(20, 4, 10, 0.35) 62%,
-    rgba(20, 4, 10, 0.6) 100%
+    rgba(17, 17, 17, 0) 0%,
+    rgba(17, 17, 17, 0.05) 40%,
+    rgba(17, 17, 17, 0.35) 62%,
+    rgba(17, 17, 17, 0.6) 100%
   );
 }
 
@@ -73,7 +73,7 @@
 }
 
 .swiper-pagination-bullet {
-  background: #f3d9b1;
+  background: #e6d3bd;
   opacity: 0.7;
 }
 
@@ -93,7 +93,7 @@
   border-radius: 50%;
   border: none;
   background: rgba(255, 255, 255, 0.85);
-  color: #2b1016;
+  color: #111111;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -144,7 +144,7 @@
 
 .hero-badge {
   display: inline-block;
-  background: #8b1e3f;
+  background: #111111;
   color: #fff;
   padding: 8px 20px;
   border-radius: 20px;
@@ -170,7 +170,7 @@
   font-family: "Playfair Display", serif;
   font-style: italic;
   letter-spacing: 1px;
-  color: #f3d9b1; /* warm gold accent */
+  color: #e6d3bd; /* warm gold accent */
 }
 
 /* Divider line under the title, like the reference banner */
@@ -185,7 +185,7 @@
 .main-hero-desc {
   font-size: 17px;
   line-height: 1.5;
-  color: #f1e6ea;
+  color: #f1ebe3;
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
 }
 
@@ -208,11 +208,11 @@
 /* White pill, red text — matches the reference "SHOP NOW" button */
 .btn-primary {
   background: #fff;
-  color: #8b1e3f;
+  color: #111111;
 }
 
 .btn-primary:hover {
-  background: #f3d9b1;
+  background: #e6d3bd;
 }
 
 .btn-secondary {
@@ -225,13 +225,13 @@
 
 .btn-secondary:hover {
   background: #fff;
-  color: #8b1e3f;
+  color: #111111;
 }
 
 /* Trust line */
 .hero-trust {
   font-size: 14px;
-  color: #f1e6ea;
+  color: #f1ebe3;
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
 }
 
@@ -240,7 +240,7 @@
 ========================================================= */
 .category-section {
   padding: 64px 24px 0px;
-  background: #fffaf4;
+  background: #faf7f2;
   text-align: center;
 }
 
@@ -255,7 +255,7 @@
   font-weight: 700;
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: #8b1e3f;
+  color: #111111;
   margin-bottom: 10px;
 }
 
@@ -263,13 +263,13 @@
   font-family: "Playfair Display", serif;
   font-style: italic;
   font-size: 34px;
-  color: #2b1016;
+  color: #111111;
   margin: 0 0 10px;
 }
 
 .category-subtitle {
   font-size: 15px;
-  color: #6b5a5f;
+  color: #6b665f;
 }
 
 .category-grid {
@@ -297,10 +297,10 @@
   height: 120px;
   border-radius: 50%;
   padding: 4px;
-  background: linear-gradient(135deg, #8b1e3f, #f3d9b1);
+  background: linear-gradient(135deg, #111111, #e6d3bd);
   overflow: hidden;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
-  box-shadow: 0 4px 14px rgba(139, 30, 63, 0.15);
+  box-shadow: 0 4px 14px rgba(17, 17, 17, 0.15);
 }
 
 .category-circle img {
@@ -308,19 +308,19 @@
   height: 100%;
   object-fit: cover;
   border-radius: 50%;
-  border: 3px solid #fffaf4;
+  border: 3px solid #faf7f2;
   display: block;
 }
 
 .category-item:hover .category-circle {
   transform: translateY(-6px);
-  box-shadow: 0 10px 22px rgba(139, 30, 63, 0.28);
+  box-shadow: 0 10px 22px rgba(17, 17, 17, 0.28);
 }
 
 .category-label {
   font-size: 14px;
   font-weight: 600;
-  color: #2b1016;
+  color: #111111;
 }
 
 /* =========================
@@ -419,9 +419,9 @@
   .hero-overlay {
     background: linear-gradient(
       180deg,
-      rgba(20, 4, 10, 0.2) 0%,
-      rgba(20, 4, 10, 0.55) 60%,
-      rgba(20, 4, 10, 0.7) 100%
+      rgba(17, 17, 17, 0.2) 0%,
+      rgba(17, 17, 17, 0.55) 60%,
+      rgba(17, 17, 17, 0.7) 100%
     );
   }
 
@@ -475,7 +475,7 @@
 ========================= */
 @media (max-width: 480px) {
 
-  /* Taller frame + object-position tuned so the FULL saree drape
+  /* Taller frame + object-position tuned so the FULL shirt
      (head to hem) stays visible instead of being cropped */
   .main-hero,
   .hero-bg-slider,
@@ -500,15 +500,15 @@
     max-width: 100%;
   }
 
-  /* Small, soft gradient just behind the text block so the saree
+  /* Small, soft gradient just behind the text block so the shirt
      photo itself stays fully visible above it */
   .hero-overlay {
     background: linear-gradient(
       180deg,
-      rgba(20, 4, 10, 0) 0%,
-      rgba(20, 4, 10, 0) 55%,
-      rgba(20, 4, 10, 0.55) 78%,
-      rgba(20, 4, 10, 0.82) 100%
+      rgba(17, 17, 17, 0) 0%,
+      rgba(17, 17, 17, 0) 55%,
+      rgba(17, 17, 17, 0.55) 78%,
+      rgba(17, 17, 17, 0.82) 100%
     );
   }
 

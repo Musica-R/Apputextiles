@@ -137,7 +137,7 @@ export const CartProvider = ({ children }) => {
   // products use `id` (not `_id`), and we accept the selected `attribute`
   // (color variant) so attributeId is never null.
   // A composite `_id` (productId-attributeId) uniquely identifies each
-  // cart line, so two different colors of the same saree stay separate.
+  // cart line, so two different colors of the same shirt stay separate.
   const addToCart = (product, quantity = 1, attribute = null) => {
     const productId = product.id ?? product._id;
     const resolvedAttribute = attribute || product.attributes?.[0] || null;

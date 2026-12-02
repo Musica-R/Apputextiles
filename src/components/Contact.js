@@ -6,6 +6,7 @@ import { IoLocationOutline } from "react-icons/io5";
 import { LuSend } from "react-icons/lu";
 import { FaPhoneAlt } from "react-icons/fa";
 import WhyShopHub from "./WhyShopHub";
+import { img as shirtImg } from "../data/images";
 
 
 const API_URL = process.env.REACT_APP_API_URL || "https://mediumorchid-rhinoceros-818505.hostingersite.com";
@@ -23,22 +24,10 @@ const ISSUE_TYPE_TO_REQUEST_TYPE = {
 
 
 const GALLERY = [
-  {
-    src: "https://images.unsplash.com/photo-1758995115682-1452a1a9e35b?auto=format&fit=crop&w=500&q=80",
-    alt: "Gold necklace and earrings",
-  },
-  {
-    src: "/ass/saree1.jpg",
-    alt: "Pink lotus flower",
-  },
-  {
-    src: "/ass/jw2.jpg",
-    alt: "Wrapped gift box",
-  },
-  {
-    src: "/ass/saree2.jpg",
-    alt: "Secure gold padlock",
-  },
+  { src: shirtImg("whiteHanger", 500, 500), alt: "White shirt on a hanger" },
+  { src: shirtImg("checkModel", 500, 500), alt: "Checked shirt" },
+  { src: shirtImg("blueModel", 500, 500), alt: "Blue shirt" },
+  { src: shirtImg("blackModel", 500, 500), alt: "Black shirt" },
 ];
 
 // Max attachment size the API accepts (5MB), enforced client-side so
@@ -266,7 +255,7 @@ export default function Contact() {
       <div className="contact-body">
         {/* LEFT SIDE */}
         <div className="contact-left">
-          {/* Maroon feature panel */}
+          {/* Feature panel */}
           <div className="contact-feature">
             <h3>Your Satisfaction, Our Priority</h3>
             <span className="contact-feature-line" />
@@ -276,8 +265,8 @@ export default function Contact() {
             </p>
             <img
               className="contact-feature-img"
-              src="/ass/photo.avif"
-              alt="Pink lotus flower"
+              src={shirtImg("whiteModel", 700, 500)}
+              alt="Blue Star Mens Wear shirt"
             />
           </div>
 
@@ -289,8 +278,8 @@ export default function Contact() {
                 <FiMail />
               </div>
               <div className="text">
-                <h4>Email Support</h4>
-                <span>loganayagilavanya95@gmail.com</span>
+                <h4>Business</h4>
+                <span>Appu Textiles · Blue Star Mens Wear<br />GSTIN: 33AVVPD8682M1ZQ</span>
               </div>
             </div>
 
@@ -299,8 +288,8 @@ export default function Contact() {
                 <FaWhatsapp />
               </div>
               <div className="text">
-                <h4>WhatsApp</h4>
-                <span>+91 63793 49734</span>
+                <h4>Call / WhatsApp</h4>
+                <span>99949 76200<br />73583 30988</span>
               </div>
             </div>
 
@@ -310,7 +299,7 @@ export default function Contact() {
               </div>
               <div className="text">
                 <h4>Customer Care</h4>
-                <span>Mon – Sat, 9:30 AM – 8:30 PM</span>
+                <span>Call us any day — 99949 76200</span>
               </div>
             </div>
 
@@ -319,9 +308,9 @@ export default function Contact() {
                 <IoLocationOutline />
               </div>
               <div className="text">
-                <h4>Warehouse</h4>
-                <span>9/335 Sai Garden, Reddipatty,<br />
-                 Elampillai, Salem, Tamil Nadu</span>
+                <h4>Shop Address</h4>
+                <span>15-6-6A, Mariamman Kovil Street,<br />
+                 Kolathur – 636 303, Mettur Tk., Salem Dt.</span>
               </div>
             </div>
           </div>

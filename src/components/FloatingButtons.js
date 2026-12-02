@@ -20,8 +20,8 @@ export default function FloatingButtons() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const whatsappNumber = "916379349734"; // country code + number, no + or spaces
-  const whatsappMessage = "Hi, I'd like to know more about your products.";
+  const whatsappNumber = "919994976200"; // country code + number, no + or spaces
+  const whatsappMessage = "Hi Blue Star Mens Wear, I'd like to know more about your shirts.";
 
   return (
     <div className="fb-container">

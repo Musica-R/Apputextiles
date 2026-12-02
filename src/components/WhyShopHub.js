@@ -3,8 +3,8 @@ import "../styles/whyshophub.css";
 export default function WhyShopHub() {
   const features = [
     {
-      title: "Free & Fast Delivery",
-      desc: "Enjoy fast and free delivery on all orders across India.",
+      title: "Fast Delivery",
+      desc: "Your shirts packed neatly and sent to your door.",
       icon: (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
           <path d="M3 7h11v9H3z" strokeLinejoin="round" />
@@ -35,7 +35,7 @@ export default function WhyShopHub() {
     },
     {
       title: "Premium Quality",
-      desc: "Hand-picked premium sarees with quality assurance.",
+      desc: "Carefully chosen fabrics and neat stitching in every shirt.",
       icon: (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
           <path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z" strokeLinejoin="round" />
@@ -48,15 +48,15 @@ export default function WhyShopHub() {
     <section className="why-shophub">
       <div className="why-container">
         <div className="why-con">
-          <span className="why-eyebrow">The Lavanya Promise</span>
-          <h2 className="why-title">Why Shop From Lavanya Trends?</h2>
+          <span className="why-eyebrow">The Blue Star Promise</span>
+          <h2 className="why-title">Why Shop From Blue Star Mens Wear?</h2>
           <div className="why-ornament">
             <span className="why-ornament-line" />
             <span className="why-ornament-dot">✦</span>
             <span className="why-ornament-line" />
           </div>
           <p className="why-subtitle">
-            Experience premium saree shopping with trust, quality, and comfort.
+            Shirt shopping you can trust — quality, comfort and the right fit in sizes 36 to 44.
           </p>
         </div>
 

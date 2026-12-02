@@ -1,13 +1,13 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import "../styles/Footer.css";
-import { FaInstagram, FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
+import { FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
 
 /* Same links as the navbar — keeps Quick Links in sync with site navigation */
 const navLinks = [
   { to: "/", label: "New Arrivals" },
-  { to: "/product", label: "Sarees" },
-  { to: "/jew", label: "Jewellery" },
+  { to: "/product", label: "Shop Shirts" },
+  { to: "/about", label: "About Us" },
   { to: "/contact", label: "Customer Support" },
 ];
 
@@ -17,11 +17,12 @@ const Footer = () => {
       <div className="footer-container">
         {/* Footer Columns */}
         <div className="footer-column">
-          <h3 className="footer-title">Lavanya Trends</h3>
+          <h3 className="footer-title">Blue Star Mens Wear</h3>
           <p className="footer-text">
-            Your one-stop shop for premium sarees and jewellery, curated with quality
-            and care.
+            Appu Textiles — quality men's shirts in half sleeve and full sleeve,
+            sizes 36 to 44, made for everyday comfort and a sharp finish.
           </p>
+          <p className="footer-text">GSTIN: 33AVVPD8682M1ZQ</p>
         </div>
 
         <div className="footer-column">
@@ -45,33 +46,25 @@ const Footer = () => {
           </ul>
         </div>
 
-
-
         <div className="footer-column">
-          <h4 className="footer-heading">Follow Us</h4>
+          <h4 className="footer-heading">Visit / Call Us</h4>
+          <p className="footer-text">
+            15-6-6A, Mariamman Kovil Street,<br />
+            Kolathur – 636 303,<br />
+            Mettur Tk., Salem Dt.
+          </p>
+          <p className="footer-text">
+            <a href="tel:+919994976200">99949 76200</a>
+            {" / "}
+            <a href="tel:+917358330988">73583 30988</a>
+          </p>
           <div className="social-links">
-            <a
-              className="social"
-              href="https://www.instagram.com/lavanyatrendsofficial?stkn=dThlNnZmODlvbTh3"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Instagram"
-            >
-              <FaInstagram />
-            </a>
-
-            <a
-              className="social"
-              href="tel:+916379349734"
-              aria-label="Call us"
-            >
+            <a className="social" href="tel:+919994976200" aria-label="Call us">
               <FaPhoneAlt />
             </a>
-
-            {/* Optional: WhatsApp instead of / in addition to call */}
             <a
               className="social"
-              href="https://wa.me/916379349734"
+              href="https://wa.me/919994976200"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="WhatsApp"
@@ -79,14 +72,13 @@ const Footer = () => {
               <FaWhatsapp />
             </a>
           </div>
-        </div >
-
-      </div >
+        </div>
+      </div>
 
       <div className="footer-bottom">
-        <p>&copy; 2026 Lavanya Trends. All rights reserved.</p>
+        <p>&copy; 2026 Appu Textiles — Blue Star Mens Wear. All rights reserved.</p>
       </div>
-    </footer >
+    </footer>
   );
 };
 

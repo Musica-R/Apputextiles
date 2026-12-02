@@ -36,7 +36,7 @@
     align-items: center;
     padding: 1.5rem;
     border-bottom: 2px solid #f0f0f0;
-    background: linear-gradient(135deg, #8b1e3f 0%, #c9a24d 100%);
+    background: linear-gradient(135deg, #111111 0%, #b8895f 100%);
     color: white;
 }
 
@@ -44,7 +44,7 @@
     margin: 0;
     font-size: 1.5rem;
     font-weight: 700;
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Inter', sans-serif;
 }
 
 .close-cart-btn {
@@ -88,7 +88,7 @@
 
 .continue-shopping-btn {
     margin-top: 1rem;
-    background: linear-gradient(135deg, #8b1e3f 0%, #c9a24d 100%);
+    background: linear-gradient(135deg, #111111 0%, #b8895f 100%);
     color: white;
     border: none;
     padding: 0.75rem 1.5rem;
@@ -145,7 +145,7 @@
     margin: 0 0 0.5rem 0;
     font-size: 1.125rem;
     font-weight: 700;
-    color: #667eea;
+    color: #111111;
 }
 
 /* Quantity Controls */
@@ -168,7 +168,7 @@
 }
 
 .quantity-btn:hover {
-    background: #667eea;
+    background: #111111;
     color: white;
 }
 
@@ -207,13 +207,13 @@
 }
 
 .total-amount {
-    color: #667eea;
+    color: #111111;
     font-size: 1.5rem;
 }
 
 .checkout-btn {
     width: 100%;
-    background: linear-gradient(135deg, #8b1e3f 0%, #c9a24d 100%);
+    background: linear-gradient(135deg, #111111 0%, #b8895f 100%);
     color: white;
     border: none;
     padding: 1rem;
@@ -226,7 +226,7 @@
 
 .checkout-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    box-shadow: 0 4px 15px rgba(17, 17, 17, 0.4);
 }
 
 @media (max-width: 1024px) {

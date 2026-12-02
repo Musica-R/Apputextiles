@@ -4,7 +4,7 @@ import { useCart } from "../context/CartContext";
 import "../styles/Header.css";
 import { HiMenu, HiX } from "react-icons/hi";
 import { FiShoppingBag } from "react-icons/fi";
-import wed from "../assets/logo.jpg";
+import { FaStar } from "react-icons/fa";
 
 const Header = () => {
   const { getCartCount, toggleCart } = useCart();
@@ -35,8 +35,7 @@ const Header = () => {
 
   const navLinks = [
     { to: "/", label: "New Arrivals" },
-    { to: "/product", label: "Shop Sarees" },
-    { to: "/jew", label: "Jewellery" },
+    { to: "/product", label: "Shop Shirts" },
     { to: "/about", label: "About Us" },
     { to: "/contact", label: "Customer Support" },
   ];
@@ -48,10 +47,10 @@ const Header = () => {
         <div className="sale-bar">
           <div className="sale-bar-track">
             <span className="sale-bar-text">
-              ✨ Festive Sale — Flat 30% OFF on all Sarees | Free Shipping | 📞 +91 63793 49734 | 📧 loganayagilavanya95@gmail.com ✨
+              ✨ Blue Star Mens Wear — Half Sleeve &amp; Full Sleeve Shirts | Sizes 36 to 44 | 📞 99949 76200 &nbsp;/&nbsp; 73583 30988 ✨
             </span>
             <span className="sale-bar-text" aria-hidden="true">
-              ✨ Festive Sale — Flat 30% OFF on all Sarees | Free Shipping | 📞 +91 63793 49734 | 📧 loganayagilavanya95@gmail.com ✨
+              ✨ Blue Star Mens Wear — Half Sleeve &amp; Full Sleeve Shirts | Sizes 36 to 44 | 📞 99949 76200 &nbsp;/&nbsp; 73583 30988 ✨
             </span>
           </div>
         </div>
@@ -59,10 +58,12 @@ const Header = () => {
         <div className="header-container">
           {/* Logo */}
           <div className="logo">
-            <img src={wed} alt="Wedding Sarees" width={50} height={50} className="emoji" />
+            <span className="logo-mark" aria-hidden="true">
+              <FaStar size={22} />
+            </span>
             <Link to="/" className="logo-link">
-              <span className="logo-text">Lavanya Trends</span>
-              <span className="logo-subtext">Sarees Collection</span>
+              <span className="logo-text">Blue Star</span>
+              <span className="logo-subtext">Mens Wear</span>
             </Link>
           </div>
 

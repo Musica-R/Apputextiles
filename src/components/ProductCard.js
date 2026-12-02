@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useCart } from '../context/CartContext';
 import '../styles/ProductCard.css';
 import { FaStar, FaHeart, FaRegHeart } from "react-icons/fa";
+import { FALLBACK_IMG } from "../data/images";
 
 // Replicates Next.js <Image fill /> behavior for plain <img>
 const fillStyle = {
@@ -11,7 +12,7 @@ const fillStyle = {
     height: "100%",
 };
 
-const FALLBACK_IMAGE = "/placeholder-saree.jpg";
+const FALLBACK_IMAGE = FALLBACK_IMG;
 
 const getProductImage = (product) => {
     const attrs = product.attributes || [];
@@ -99,7 +100,7 @@ const ProductCard = ({ product, onViewDetails, isFavorite, onToggleFavorite }) =
                 <div className="product-rating">
                     {[...Array(5)].map((_, index) => (
                         <span key={index} className={index < Math.floor(product.rating || 0) ? 'star filled' : 'star'}>
-                            <FaStar style={{ color: "#FACC15" }} />
+                            <FaStar style={{ color: "#b8895f" }} />
                         </span>
                     ))}
                     <span className="rating-number">({(product.rating || 0).toFixed(1)})</span>

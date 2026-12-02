@@ -1,6 +1,6 @@
 /* =========================================================
    ABOUT PAGE — shared palette with the homepage:
-   maroon #8b1e3f · gold #f3d9b1 · cream #fffaf4 · ink #2b1016
+   maroon #111111 · gold #e6d3bd · cream #faf7f2 · ink #111111
 ========================================================= */
 
 .about-eyebrow {
@@ -9,7 +9,7 @@
   font-weight: 700;
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: #8b1e3f;
+  color: #111111;
   margin-bottom: 4px;
 }
 
@@ -17,13 +17,13 @@
   font-family: "Playfair Display", serif;
   font-style: italic;
   font-size: 34px;
-  color: #2b1016;
+  color: #111111;
   margin: 0 0 12px;
 }
 
 .about-section-subtitle {
   font-size: 15px;
-  color: #6b5a5f;
+  color: #6b665f;
   max-width: 520px;
   line-height: 1.6;
 }
@@ -33,7 +33,7 @@
   width: 100%;
   max-width: 200px;
   height: 1px;
-  background: rgba(139, 30, 63, 0.35);
+  background: rgba(17, 17, 17, 0.35);
   margin: 4px 0 4px;
 }
 
@@ -50,26 +50,26 @@
 }
 
 .about-btn-primary {
-  background: #8b1e3f;
+  background: #111111;
   color: #fff;
-  box-shadow: 0 8px 20px rgba(139, 30, 63, 0.25);
+  box-shadow: 0 8px 20px rgba(17, 17, 17, 0.25);
 }
 
 .about-btn-primary:hover {
-  background: #6f1730;
+  background: #000000;
   transform: translateY(-2px);
 }
 
 .about-btn-secondary {
-  border: 2px solid #8b1e3f;
-  color: #8b1e3f;
+  border: 2px solid #111111;
+  color: #111111;
   font-family: "Playfair Display", serif;
   font-style: italic;
   letter-spacing: 0.5px;
 }
 
 .about-btn-secondary:hover {
-  background: #8b1e3f;
+  background: #111111;
   color: #fff;
 }
 
@@ -84,7 +84,7 @@
   max-width: 1240px;
   margin: 0 auto;
   padding: 88px 24px 64px;
-  background: #fffaf4;
+  background: #faf7f2;
 }
 
 .about-story-media {
@@ -94,7 +94,7 @@
 }
 
 /* Signature: a folded "thread frame" around the shop photo,
-   echoing the fold of a saree rather than a plain rectangle */
+   echoing the fold of a shirt collar rather than a plain rectangle */
 .about-frame {
   position: relative;
   width: 100%;
@@ -102,9 +102,9 @@
   aspect-ratio: 4 / 5;
   border-radius: 6px 40px 6px 40px;
   overflow: hidden;
-  box-shadow: 0 24px 48px rgba(43, 16, 22, 0.18);
+  box-shadow: 0 24px 48px rgba(17, 17, 17, 0.18);
   border: 6px solid #fff;
-  outline: 1px solid rgba(139, 30, 63, 0.15);
+  outline: 1px solid rgba(17, 17, 17, 0.15);
 }
 
 .about-frame img {
@@ -121,7 +121,7 @@
   width: 130px;
   height: 130px;
   border-radius: 50%;
-  border: 2px dashed #f3d9b1;
+  border: 2px dashed #e6d3bd;
   z-index: -1;
 }
 
@@ -139,18 +139,18 @@
   font-size: 46px;
   line-height: 1.2;
   letter-spacing: 0.5px;
-  color: #2b1016;
+  color: #111111;
   margin: 0;
 }
 
 .about-title span {
-  color: #8b1e3f;
+  color: #111111;
 }
 
 .about-desc {
   font-size: 16px;
   line-height: 1.7;
-  color: #4a3a3e;
+  color: #3b3b3b;
   max-width: 540px;
 }
 
@@ -171,12 +171,12 @@
   font-family: "Playfair Display", serif;
   font-style: italic;
   font-size: 26px;
-  color: #8b1e3f;
+  color: #111111;
 }
 
 .about-highlight-label {
   font-size: 13px;
-  color: #6b5a5f;
+  color: #6b665f;
   max-width: 120px;
 }
 
@@ -185,10 +185,10 @@
 }
 
 /* =========================================================
-   WHAT WE SELL — sarees & jewelry
+   WHAT WE SELL — half & full sleeve shirts
 ========================================================= */
 .about-offerings {
-  background: #fff5ea;
+  background: #f7f2ea;
   padding: 72px 24px;
   text-align: center;
 }
@@ -212,17 +212,17 @@
 }
 
 .about-offer-card {
-  background: #fffaf4;
+  background: #faf7f2;
   border-radius: 18px;
   overflow: hidden;
   text-align: left;
-  box-shadow: 0 10px 26px rgba(43, 16, 22, 0.08);
+  box-shadow: 0 10px 26px rgba(17, 17, 17, 0.08);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .about-offer-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 16px 34px rgba(43, 16, 22, 0.14);
+  box-shadow: 0 16px 34px rgba(17, 17, 17, 0.14);
 }
 
 .about-offer-media {
@@ -242,8 +242,8 @@
   position: absolute;
   top: 14px;
   left: 14px;
-  background: rgba(20, 4, 10, 0.55);
-  color: #f3d9b1;
+  background: rgba(17, 17, 17, 0.55);
+  color: #e6d3bd;
   font-size: 12px;
   letter-spacing: 1px;
   text-transform: uppercase;
@@ -255,14 +255,14 @@
   font-family: "Playfair Display", serif;
   font-style: italic;
   font-size: 24px;
-  color: #2b1016;
+  color: #111111;
   margin: 20px 24px 6px;
 }
 
 .about-offer-desc {
   font-size: 14.5px;
   line-height: 1.6;
-  color: #6b5a5f;
+  color: #6b665f;
   margin: 0 24px 16px;
 }
 
@@ -271,7 +271,7 @@
   align-items: center;
   gap: 6px;
   margin: 0 24px 22px;
-  color: #8b1e3f;
+  color: #111111;
   font-weight: 600;
   font-size: 14.5px;
   text-decoration: none;
@@ -296,7 +296,7 @@
   max-width: 1240px;
   margin: 0 auto;
   padding: 80px 24px 96px;
-  background: #fffaf4;
+  background: #faf7f2;
 }
 
 .about-visit-content {
@@ -326,7 +326,7 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
-  border-left: 2px solid #f3d9b1;
+  border-left: 2px solid #e6d3bd;
   padding-left: 14px;
 }
 
@@ -335,12 +335,12 @@
   font-weight: 700;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: #8b1e3f;
+  color: #111111;
 }
 
 .about-visit-details li span:last-child {
   font-size: 15px;
-  color: #2b1016;
+  color: #111111;
 }
 
 .about-visit-btn {
@@ -351,7 +351,7 @@
   border-radius: 18px;
   overflow: hidden;
   min-height: 320px;
-  box-shadow: 0 16px 34px rgba(43, 16, 22, 0.14);
+  box-shadow: 0 16px 34px rgba(17, 17, 17, 0.14);
 }
 
 .about-visit-map iframe {
@@ -366,7 +366,7 @@
    OUR GALLERY — 4-image grid of shop, team & craft
 ========================================================= */
 .about-gallery {
-  background: #fffaf4;
+  background: #faf7f2;
   padding: 72px 24px 88px;
   text-align: center;
 }
@@ -393,7 +393,7 @@
   border-radius: 14px;
   overflow: hidden;
   aspect-ratio: 3 / 4;
-  box-shadow: 0 10px 24px rgba(43, 16, 22, 0.12);
+  box-shadow: 0 10px 24px rgba(17, 17, 17, 0.12);
 }
 
 .about-gallery-item img {
@@ -417,9 +417,9 @@
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.4px;
-  color: #fffaf4;
+  color: #faf7f2;
   text-align: left;
-  background: linear-gradient(to top, rgba(20, 4, 10, 0.75), rgba(20, 4, 10, 0));
+  background: linear-gradient(to top, rgba(17, 17, 17, 0.75), rgba(17, 17, 17, 0));
 }
 
 @media (max-width: 1024px) {

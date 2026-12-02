@@ -4,6 +4,21 @@ import './index.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
 import { BrowserRouter } from "react-router-dom";
+import { FALLBACK_IMG } from "./data/images";
+
+/* If any online image fails to load, show the Blue Star placeholder
+   instead of a broken-image icon (works for every <img> on the site). */
+document.addEventListener(
+  "error",
+  (e) => {
+    const el = e.target;
+    if (el && el.tagName === "IMG" && el.src !== FALLBACK_IMG && !el.dataset.fallbackApplied) {
+      el.dataset.fallbackApplied = "1";
+      el.src = FALLBACK_IMG;
+    }
+  },
+  true
+);
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(

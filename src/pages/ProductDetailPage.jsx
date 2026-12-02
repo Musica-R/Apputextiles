@@ -2,6 +2,11 @@ import React, { useEffect, useState } from "react";
 import { useParams, useLocation, useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import "../styles/ProductDetail.css";
+import { FALLBACK_IMG } from "../data/images";
+
+/* Sizes and sleeve styles sold by Blue Star Mens Wear */
+const SHIRT_SIZES = [36, 38, 40, 42, 44];
+const SLEEVE_TYPES = ["Half Sleeve", "Full Sleeve"];
 
 const API_URL = process.env.REACT_APP_API_URL || "https://mediumorchid-rhinoceros-818505.hostingersite.com";
 
@@ -88,7 +93,7 @@ const ProductDetailPage = () => {
         const shuffled = [...pool].sort(() => Math.random() - 0.5);
         if (!cancelled) setRelatedProducts(shuffled.slice(0, 5));
       } catch (err) {
-        console.error("Failed to load related sarees:", err);
+        console.error("Failed to load related shirts:", err);
         if (!cancelled) setRelatedProducts([]);
       } finally {
         if (!cancelled) setRelatedLoading(false);
@@ -105,7 +110,7 @@ const ProductDetailPage = () => {
   const thumbnails = attributes; // show all variant thumbnails
 
   const activeAttribute = attributes[activeAttrIndex] || attributes[0];
-  const mainImage = activeAttribute?.image_url;
+  const mainImage = activeAttribute?.image_url || FALLBACK_IMG;
 
   // --- Stock state for the currently selected variant ---
   const stockQty = getStockQty(activeAttribute);
@@ -141,7 +146,7 @@ const ProductDetailPage = () => {
       <div className="product-detail-page">
         <p className="product-detail-loading">Product not found.</p>
         <button className="product-detail-back-btn" onClick={() => navigate("/product")}>
-          ‹ Back to Sarees
+          ‹ Back to Shirts
         </button>
       </div>
     );
@@ -163,8 +168,8 @@ const ProductDetailPage = () => {
   // Variant-specific spec fields
   const specs = [
     { label: "Fabric", value: activeAttribute?.fabric },
-    { label: "Work", value: activeAttribute?.work },
-    { label: "Blouse Length", value: activeAttribute?.blouseLength },
+    { label: "Pattern", value: activeAttribute?.work },
+    { label: "Sleeve", value: activeAttribute?.sleeve || activeAttribute?.sleeveType },
     { label: "Size", value: activeAttribute?.size },
     { label: "Weight", value: activeAttribute?.weight },
     { label: "Occasion", value: activeAttribute?.occasion },
@@ -264,7 +269,7 @@ const ProductDetailPage = () => {
               ) : null}
             </div>
 
-            {/* Variant-specific specs — fabric, work, blouse length, occasion, sku */}
+            {/* Variant-specific specs — fabric, pattern, sleeve, size, occasion, sku */}
             {specs.length > 0 && (
               <div className="product-detail-specs">
                 {specs.map((spec) => (
@@ -275,6 +280,26 @@ const ProductDetailPage = () => {
                 ))}
               </div>
             )}
+
+            {/* Static shirt info — sizes and sleeve styles */}
+            <div className="product-detail-shirt-info">
+              <div className="shirt-info-row">
+                <span className="shirt-info-label">Sizes</span>
+                <span className="shirt-info-chips">
+                  {SHIRT_SIZES.map((sz) => (
+                    <span className="shirt-chip" key={sz}>{sz}</span>
+                  ))}
+                </span>
+              </div>
+              <div className="shirt-info-row">
+                <span className="shirt-info-label">Sleeve</span>
+                <span className="shirt-info-chips">
+                  {SLEEVE_TYPES.map((st) => (
+                    <span className="shirt-chip wide" key={st}>{st}</span>
+                  ))}
+                </span>
+              </div>
+            </div>
 
             {stockQty !== null && (
               <p
@@ -356,7 +381,7 @@ const ProductDetailPage = () => {
                           }`}
                       >
                         <img
-                          src={rpAttr?.image_url}
+                          src={rpAttr?.image_url || FALLBACK_IMG}
                           alt={rp.name}
                           className="product-detail-related-image"
                         />

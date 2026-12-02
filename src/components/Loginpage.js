@@ -3,8 +3,8 @@ import { useNavigate, useLocation } from "react-router-dom";
 import axios from "axios";
 import "../styles/Loginpage.css";
 import { handleLoginError, handleRegisterError } from "../Lottie/helper";
-import loginImg from "../assets/logi.png";
-import { PiFlowerLotusThin } from "react-icons/pi";
+import { img } from "../data/images";
+import { FaStar } from "react-icons/fa";
 import { useCart } from "../context/CartContext";
 
 const API_URL = process.env.REACT_APP_API_URL;
@@ -138,7 +138,7 @@ const LoginPage = () => {
   return (
     <div className="lav-auth-page">
       {/* ---------------- LEFT: BRAND PANEL ---------------- */}
-      <div className="lav-auth-left" style={{ backgroundImage: `url(${loginImg})` }}>
+      <div className="lav-auth-left" style={{ backgroundImage: `url(${img("blackModel", 1200, 1600)})` }}>
         <div className="lav-auth-left-overlay" />
       </div>
 
@@ -148,7 +148,7 @@ const LoginPage = () => {
           <div className="lav-card-logo-row">
             <span className="lav-card-logo-line" />
             <span className="lav-card-logo-circle">
-              <PiFlowerLotusThin className="lotus" />
+              <FaStar className="lotus" />
             </span>
             <span className="lav-card-logo-line" />
           </div>
@@ -156,7 +156,7 @@ const LoginPage = () => {
           {isSignup ? (
             <>
               <h3 className="lav-card-title">Create Account</h3>
-              <p className="lav-card-subtitle">Join the Lavanya Trends family</p>
+              <p className="lav-card-subtitle">Join the Blue Star Mens Wear family</p>
 
               <form onSubmit={handleSignup} className="lav-login-form">
                 <label className="lav-input-group">
@@ -227,7 +227,7 @@ const LoginPage = () => {
           ) : (
             <>
               <h3 className="lav-card-title">Welcome Back</h3>
-              <p className="lav-card-subtitle">Login to continue your Lavanya Trends journey</p>
+              <p className="lav-card-subtitle">Login to continue shopping at Blue Star Mens Wear</p>
 
               <form onSubmit={handleLogin} className="lav-login-form">
                 <label className="lav-input-group">

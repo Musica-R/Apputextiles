@@ -35,7 +35,7 @@ export default function PaymentButton({ amount, onSuccess, customer }) {
         amount: order.amount,
         currency: "INR",
         order_id: order.id,
-        name: "Lavanya Trends",
+        name: "Blue Star Mens Wear",
         description: "Online Payment",
         handler: function (response) {
           onSuccess({ ...response, amountPaid: order.amount / 100 });
@@ -45,7 +45,7 @@ export default function PaymentButton({ amount, onSuccess, customer }) {
           email: customer.email,
           contact: customer.phone,
         },
-        theme: { color: "#3399cc" },
+        theme: { color: "#111111" },
       };
 
       const rzp = new window.Razorpay(options);
@@ -63,7 +63,7 @@ export default function PaymentButton({ amount, onSuccess, customer }) {
       onClick={handlePayment}
       disabled={loading}
       className="whatsapp-btn"
-      style={{ backgroundColor: "#63caf3", marginTop: "30px" }}>
+      style={{ backgroundColor: "#111111", marginTop: "30px" }}>
       {loading ? "Processing..." : `Pay ₹${amount}`}
     </button>
   );

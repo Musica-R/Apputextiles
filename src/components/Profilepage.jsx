@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import "../styles/ProfilePage.css";
-import { PiFlowerLotusThin } from "react-icons/pi";
+import { FaStar } from "react-icons/fa";
 import { MdOutlinePerson } from "react-icons/md";
 import { MdOutlineMailOutline } from "react-icons/md";
 import { IoMdPhonePortrait } from "react-icons/io";
@@ -45,7 +45,7 @@ const ProfilePage = () => {
 
   // Wishlist tab data, pulled from /favourites/my-favorites?userId=.
   // Holds the raw favorite rows (each has a nested `product`), across
-  // both sarees and jewelry since the endpoint returns both.
+  // all product types since the endpoint returns both.
   const [favorites, setFavorites] = useState([]);
   const [loadingFavorites, setLoadingFavorites] = useState(false);
   const [favoritesError, setFavoritesError] = useState("");
@@ -520,7 +520,6 @@ const ProfilePage = () => {
                 <ul className="lav-profile-booking-list">
                   {favorites.map((fav) => {
                     const product = fav.product || {};
-                    const isJewel = fav.productType?.toUpperCase() === "JEWEL";
                     return (
                       <li
                         key={fav.id}
@@ -528,7 +527,7 @@ const ProfilePage = () => {
                         style={{ cursor: "pointer" }}
                         onClick={() =>
                           navigate(
-                            isJewel ? `/jewelry/${product.id}` : `/product/${product.id}`,
+                            `/product/${product.id}`,
                             { state: { product } }
                           )
                         }
@@ -663,10 +662,10 @@ const ProfilePage = () => {
         {/* Thank you / trust banner */}
         <section className="lav-profile-thankyou">
           <div className="lav-profile-thankyou-main">
-            <div className="lav-profile-crown"><PiFlowerLotusThin /></div>
+            <div className="lav-profile-crown"><FaStar /></div>
             <div>
               <p>Thank you for being a part of</p>
-              <h3>Lavanya Trends Family!</h3>
+              <h3>Blue Star Mens Wear Family!</h3>
               <p className="lav-profile-thankyou-sub">
                 We're here to make your shopping experience beautiful and memorable.
               </p>
@@ -676,7 +675,7 @@ const ProfilePage = () => {
             <div className="lav-profile-perk">
               <span><MdOutlineLocalShipping /></span>
               <strong>Free Shipping</strong>
-              <small>On orders above ₹2999</small>
+              <small>Delivered to your door</small>
             </div>
             <div className="lav-profile-perk">
               <span><MdOutlineSecurity /></span>

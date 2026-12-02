@@ -1,5 +1,6 @@
 import { useCart } from "../context/CartContext";
 import "../styles/Cart.css";
+import { FALLBACK_IMG } from "../data/images";
 import { Link, useNavigate } from "react-router-dom";
 
 const Cart = () => {
@@ -58,7 +59,7 @@ const Cart = () => {
               <div key={item._id} className="cart-item">
                 <div className="cart-item-image-container">
                   <img
-                    src={item.image}
+                    src={item.image || FALLBACK_IMG}
                     alt={item.name}
                     width={100}
                     height={100}

@@ -52,7 +52,7 @@
 /* Button */
 .view-details-btn {
     background: #ffffff;
-    color: #8b1e3f;
+    color: #111111;
     border: none;
     padding: 10px 22px;
     border-radius: 25px;
@@ -62,7 +62,7 @@
 }
 
 .view-details-btn:hover {
-    background: #8b1e3f;
+    background: #111111;
     color: #ffffff;
 }
 
@@ -74,7 +74,7 @@
 
 .product-category {
     display: inline-block;
-    background: linear-gradient(135deg, #8b1e3f 0%, #c9a24d 100%);
+    background: linear-gradient(135deg, #111111 0%, #b8895f 100%);
     color: white;
     padding: 4px 12px; /* 0.25rem 0.75rem */
     border-radius: 15px;
@@ -88,7 +88,7 @@
     font-weight: 500;
     margin: 8px 0;
     color: #333;
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Inter', sans-serif;
 }
 
 /* Rating */
@@ -137,7 +137,7 @@
   font-size: 14px;
 }
 .add-to-cart-btn {
-   background: linear-gradient(135deg, #8b1e3f 0%, #c9a24d 100%);
+   background: linear-gradient(135deg, #111111 0%, #b8895f 100%);
     color: white;
     border: none;
     padding: 10px 20px;
@@ -149,7 +149,7 @@
 
 .add-to-cart-btn:hover {
     transform: scale(1.05);
-    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    box-shadow: 0 4px 15px rgba(17, 17, 17, 0.4);
 }
 
 .add-to-cart-btn:active {

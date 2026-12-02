@@ -105,11 +105,11 @@
 }
 
 .modal-thumbnail-btn:hover {
-  border-color: #c9a24d;
+  border-color: #b8895f;
 }
 
 .modal-thumbnail-btn.active {
-  border-color: #8b1e3f;
+  border-color: #111111;
 }
 
 .modal-color-label {
@@ -127,7 +127,7 @@
 
 .modal-category {
   display: inline-block;
-  background: linear-gradient(135deg, #8b1e3f 0%, #c9a24d 100%);
+  background: linear-gradient(135deg, #111111 0%, #b8895f 100%);
   color: white;
   padding: 0.5rem 1rem;
   border-radius: 20px;
@@ -141,7 +141,7 @@
   font-weight: 800;
   color: #333;
   margin: 0;
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Inter', sans-serif;
 }
 
 .modal-rating {
@@ -180,7 +180,7 @@
 .modal-price {
   font-size: 2.5rem;
   font-weight: 800;
-  color: #8b1e3f;
+  color: #111111;
 }
 
 .modal-price-original {
@@ -223,7 +223,7 @@
 }
 
 .qty-btn:hover {
-  background: #8b1e3f;
+  background: #111111;
   color: white;
   transform: scale(1.1);
 }
@@ -237,7 +237,7 @@
 
 /* Add to Cart Button */
 .modal-add-to-cart {
-  background: linear-gradient(135deg, #8b1e3f 0%, #c9a24d 100%);
+  background: linear-gradient(135deg, #111111 0%, #b8895f 100%);
   color: white;
   border: none;
   padding: 1rem 2rem;
@@ -251,7 +251,7 @@
 
 .modal-add-to-cart:hover {
   transform: translateY(-3px);
-  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+  box-shadow: 0 6px 20px rgba(17, 17, 17, 0.4);
 }
 
 /* You Might Also Like */
@@ -260,7 +260,7 @@
 }
 
 .modal-related-title {
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 1.1rem;
   font-weight: 700;
   color: #333;
@@ -294,7 +294,7 @@
 }
 
 .modal-related-card:hover {
-  border-color: #8b1e3f;
+  border-color: #111111;
   transform: translateY(-2px);
 }
 
@@ -317,7 +317,7 @@
 
 .modal-related-price {
   font-size: 0.85rem;
-  color: #8b1e3f;
+  color: #111111;
   font-weight: 700;
 }
 
@@ -426,7 +426,7 @@
     width: 36px;
     height: 36px;
     font-size: 1.25rem;
-    color: #8b1e3f;
+    color: #111111;
   }
 
   .modal-body {

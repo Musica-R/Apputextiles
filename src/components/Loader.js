@@ -64,8 +64,8 @@ const Loader = () => {
 
 const StyledWrapper = styled.div`
   .loader {
-    --cloud-color: #4387f4;
-    --arrows-color: #80b1ff;
+    --cloud-color: #111111;
+    --arrows-color: #b8895f;
     --time-animation: 1s;
     transform: scale(1); /* You can change the size */
   }

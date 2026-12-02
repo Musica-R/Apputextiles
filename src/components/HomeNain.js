@@ -8,73 +8,45 @@ import "swiper/css/effect-fade";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
 import "../styles/HomeMain.css";
+import { HERO_SLIDES, CATEGORY_IMG } from "../data/images";
 
 const heroSlides = [
   {
-    src: "https://images.unsplash.com/photo-1618901185975-d59f7091bcfe?auto=format&fit=crop&w=1800&q=85",
-    alt: "Woman draped in a rich red silk saree, full length",
-    badge: "Festive Edit",
-    title: "The Silk Route",
-    titleAccent: "Woven In Red",
-    desc: "Rich silk weaves crafted for celebrations, layered with heritage motifs and gold zari.",
+    src: HERO_SLIDES[0],
+    alt: "Model wearing a crisp white men's shirt",
+    badge: "New Arrivals",
+    title: "Shirts That",
+    titleAccent: "Define Your Style",
+    desc: "Half sleeve and full sleeve shirts in sizes 36 to 44, picked for everyday comfort and a sharp finish.",
   },
   {
-    src: "https://images.unsplash.com/photo-1583878448938-0de973eec3b9?auto=format&fit=crop&w=1800&q=85",
-    alt: "Woman in a red and brown handloom saree, full drape",
-    badge: "Fresh Drops",
-    title: "Sarees Draped",
-    titleAccent: "In Timeless Grace",
-    desc: "Handloom silks, Banarasi weaves and bridal drapes, each piece chosen for the story it tells.",
+    src: HERO_SLIDES[1],
+    alt: "Model wearing a black men's shirt",
+    badge: "Full Sleeve",
+    title: "Dressed Sharp,",
+    titleAccent: "Every Single Day",
+    desc: "Full sleeve shirts for work, functions and weekends, cut to fit sizes 36, 38, 40, 42 and 44.",
   },
   {
-    src: "https://images.unsplash.com/photo-1720413390928-7077ba5def3a?auto=format&fit=crop&w=1800&q=85",
-    alt: "Woman in a red and blue traditional saree, full drape",
-    badge: "Bridal Edit",
-    title: "The Painted Garden",
-    titleAccent: "A Bloom Of Weaves",
-    desc: "A collection of blooms and weaves, each piece crafted to captivate from first drape.",
-  }
+    src: HERO_SLIDES[2],
+    alt: "Model wearing a checked men's shirt",
+    badge: "Half Sleeve",
+    title: "Easy Comfort,",
+    titleAccent: "Good Looks",
+    desc: "Light half sleeve shirts that stay fresh through the day. Blue Star Mens Wear by Appu Textiles.",
+  },
 ];
 
-/* ===== SHOP-BY-CATEGORY IMAGES (Unsplash — free to use) =====
-   `to` = the route each category opens.
-   Sarees -> /product, Earrings & Fine Jewelry -> /jew */
+/* ===== SHOP-BY-CATEGORY (shirts only) =====
+   Every category opens the shirts shop at /product */
 const categories = [
-  {
-    name: "Silk Sarees",
-    to: "/product",
-    src: "https://images.unsplash.com/photo-1609748340041-f5d61e061ebc?auto=format&fit=crop&w=300&h=300&q=80",
-  },
-  {
-    name: "Banarasi Sarees",
-    to: "/product",
-    src: "https://images.unsplash.com/photo-1610030469668-8e9f641aaf27?auto=format&fit=crop&w=300&h=300&q=80",
-  },
-  {
-    name: "Bridal Sarees",
-    to: "/product",
-    src: "https://images.unsplash.com/photo-1679006831648-7c9ea12e5807?auto=format&fit=crop&w=300&h=300&q=80",
-  },
-  {
-    name: "Earrings",
-    to: "/jew",
-    src: "https://images.unsplash.com/photo-1680968921717-4abbbe793bb3?auto=format&fit=crop&w=300&h=300&q=80",
-  },
-  {
-    name: "Designer Sarees",
-    to: "/product",
-    src: "https://images.unsplash.com/photo-1615886753866-79396abc446e?auto=format&fit=crop&w=300&h=300&q=80",
-  },
-  {
-    name: "Kanjivaram Silk",
-    to: "/product",
-    src: "https://images.unsplash.com/photo-1727430228383-aa1fb59db8bf?auto=format&fit=crop&w=300&h=300&q=80",
-  },
-  {
-    name: "Fine Jewelry",
-    to: "/jew",
-    src: "https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?auto=format&fit=crop&w=300&h=300&q=80",
-  }
+  { name: "Half Sleeve Shirts", to: "/product", src: CATEGORY_IMG.halfSleeve },
+  { name: "Full Sleeve Shirts", to: "/product", src: CATEGORY_IMG.fullSleeve },
+  { name: "Formal Shirts", to: "/product", src: CATEGORY_IMG.formal },
+  { name: "Casual Shirts", to: "/product", src: CATEGORY_IMG.casual },
+  { name: "Check Shirts", to: "/product", src: CATEGORY_IMG.checks },
+  { name: "Plain Shirts", to: "/product", src: CATEGORY_IMG.plain },
+  { name: "Premium Shirts", to: "/product", src: CATEGORY_IMG.premium },
 ];
 
 export default function MainHero() {
@@ -96,7 +68,7 @@ export default function MainHero() {
       <section className="main-hero">
 
         {/* BACKGROUND + TEXT SLIDER — each slide carries its own copy,
-            so text changes together with the model/saree shown */}
+            so text changes together with the model/shirt shown */}
         <div className="hero-bg-slider" ref={bgRef}>
           <Swiper
             modules={[Autoplay, EffectFade, Pagination, Navigation]}
@@ -121,7 +93,7 @@ export default function MainHero() {
 
                 <div className="main-hero-container">
                   <div className="main-hero-text">
-                    <span className="hero-badge">🪔 {slide.badge}</span>
+                    <span className="hero-badge">⭐ {slide.badge}</span>
 
                     <h1 className="main-hero-title">
                       {slide.title} <br />
@@ -134,11 +106,11 @@ export default function MainHero() {
 
                     <div className="main-hero-actions">
                       <Link to="/product" className="btn-primary">Shop Now</Link>
-                      <Link to="/jew" className="btn-secondary">Explore Jewelry</Link>
+                      <Link to="/contact" className="btn-secondary">Contact Us</Link>
                     </div>
 
                     <div className="hero-trust">
-                      ⭐ 4.8 Rated &nbsp;|&nbsp; 🚚 Free Shipping &nbsp;|&nbsp; 🔒 Secure Payment
+                      👕 Sizes 36–44 &nbsp;|&nbsp; 🧵 Half &amp; Full Sleeve &nbsp;|&nbsp; 🔒 Secure Payment
                     </div>
                   </div>
                 </div>
@@ -167,7 +139,7 @@ export default function MainHero() {
           <span className="category-eyebrow">Curated For You</span>
           <h2 className="category-title">Shop by Category</h2>
           <p className="category-subtitle">
-            From everyday elegance to bridal grandeur, and the jewelry to finish the look.
+            Half sleeve or full sleeve, formal or casual — find the shirt that fits your day.
           </p>
         </div>
 

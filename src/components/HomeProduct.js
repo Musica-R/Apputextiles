@@ -1,78 +1,29 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import "../styles/Mainpro.css";
-
-/* =========================================================
-   IMAGE SOURCES
-   Bestsellers + Shop By Occasion use Unsplash stock photography
-   (swap these for your own product shoots whenever you're ready —
-   just replace the URL string, everything else keeps working).
-   ========================================================= */
+import { img, FALLBACK_IMG, BANNER_IMG } from "../data/images";
 
 const API_URL = process.env.REACT_APP_API_URL;
 
-const IMG = {
-  saree1: "https://images.unsplash.com/photo-1618901185975-d59f7091bcfe?auto=format&fit=crop&w=800&q=80",
-  saree2: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=800&q=80",
-  saree3: "https://images.unsplash.com/photo-1679006831648-7c9ea12e5807?auto=format&fit=crop&w=800&q=80",
-  saree4: "https://images.unsplash.com/photo-1727430228383-aa1fb59db8bf?auto=format&fit=crop&w=800&q=80",
-  saree5: "https://images.unsplash.com/photo-1641699862936-be9f49b1c38d?auto=format&fit=crop&w=800&q=80",
-  saree6: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80",
-  saree7: "https://images.unsplash.com/photo-1609748340041-f5d61e061ebc?auto=format&fit=crop&w=800&q=80",
-  saree8: "https://images.unsplash.com/flagged/photo-1551854716-8b811be39e7e?auto=format&fit=crop&w=800&q=80",
-  saree9: "https://images.unsplash.com/photo-1610030469668-8e9f641aaf27?auto=format&fit=crop&w=800&q=80",
-  saree10: "https://images.unsplash.com/photo-1610189012906-4c0aa9b9781e?auto=format&fit=crop&w=800&q=80",
-
-  occ1: "/ass/m1.jpg",
-  occ2: "/ass/b1.jpg",
-  occ3: "/ass/o1.jpg",
-  occ4: "/ass/p1.jpg",
-  occ5: "/ass/f1.jpg",
-  occ6: "/ass/jw1.jpg",
-  occ7: "/ass/sim.jpg",
-  occ8: "/ass/ear1.jpg",
-  occ9: "https://images.unsplash.com/photo-1638617501607-5dfb8b079ebf?auto=format&fit=crop&w=800&q=80",
-  occ10: "https://images.unsplash.com/photo-1600862754152-80a263dd564f?auto=format&fit=crop&w=800&q=80",
-
-  bannerSaree: "/ass/banner.jpg",
-  bannerJewelry: "/ass/ban-jew.png",
-};
-
-/* Static "Our Bestsellers" — 10 items */
-// const products = [
-//   { id: 1, name: "Navy Blue Crepe Saree", price: "₹4,949", image: IMG.saree1, isNew: true },
-//   { id: 2, name: "Hot Pink Georgette Saree", price: "₹22,109", image: IMG.saree2, isNew: true },
-//   { id: 3, name: "Silver Banarasi Tissue Saree", price: "₹16,829", image: IMG.saree3 },
-//   { id: 4, name: "Burgundy Bandhani Silk Saree", price: "₹10,119", image: IMG.saree4 },
-//   { id: 5, name: "Emerald Green Kanjivaram Saree", price: "₹18,499", image: IMG.saree5, isNew: true },
-//   { id: 6, name: "Maroon Tussar Silk Saree", price: "₹8,299", image: IMG.saree6 },
-//   { id: 7, name: "Ivory Organza Saree", price: "₹6,749", image: IMG.saree7 },
-//   { id: 8, name: "Rose Gold Chiffon Saree", price: "₹9,199", image: IMG.saree8, isNew: true },
-//   { id: 9, name: "Mustard Yellow Cotton Saree", price: "₹3,899", image: IMG.saree9 },
-//   { id: 10, name: "Sapphire Blue Silk Saree", price: "₹14,599", image: IMG.saree10 },
-// ];
-
-/* Static "Shop By Occasion" — 10 items
-   `to` = the route each card opens.
-   Items 1–5 (sarees) -> /product, items 6–10 (jewelry) -> /jew */
+/* Shop By Style — all pictures are online (see ../data/images.js) */
 const productss = [
-  { id: 1, name: "Maternity Wear", image: IMG.occ1, to: "/product" },
-  { id: 2, name: "Wedding Collection", image: IMG.occ2, to: "/product" },
-  { id: 3, name: "Office Wear", image: IMG.occ3, to: "/product" },
-  { id: 4, name: "Party Wear Sarees", image: IMG.occ4, to: "/product" },
-  { id: 5, name: "Festive Edit", image: IMG.occ5, to: "/product" },
-  { id: 6, name: "Engagement Special", image: IMG.occ6, to: "/jew" },
-  { id: 7, name: "Everyday Jewelry", image: IMG.occ7, to: "/jew" },
-  { id: 8, name: "Earrings", image: IMG.occ8, to: "/jew" },
-  { id: 9, name: "Bridal Jewelry", image: IMG.occ9, to: "/jew" },
-  { id: 10, name: "Statement Necklaces", image: IMG.occ10, to: "/jew" },
+  { id: 1, name: "Half Sleeve Shirts", image: img("whiteHanger", 700, 900), to: "/product" },
+  { id: 2, name: "Full Sleeve Shirts", image: img("blueModel", 700, 900), to: "/product" },
+  { id: 3, name: "Formal Shirts", image: img("whiteModel", 700, 900), to: "/product" },
+  { id: 4, name: "Casual Shirts", image: img("checkModel", 700, 900), to: "/product" },
+  { id: 5, name: "Check Shirts", image: img("greyStripe", 700, 900), to: "/product" },
+  { id: 6, name: "Plain Shirts", image: img("blackModel", 700, 900), to: "/product" },
+  { id: 7, name: "Office Wear", image: img("whiteModel", 700, 900), to: "/product" },
+  { id: 8, name: "Function Wear", image: img("blackModel", 700, 900), to: "/product" },
+  { id: 9, name: "Everyday Shirts", image: img("whiteHanger", 700, 900), to: "/product" },
+  { id: 10, name: "Premium Shirts", image: img("blueModel", 700, 900), to: "/product" },
 ];
 
 /* Feature strip content */
 const features = [
   {
     title: "Premium Quality",
-    text: "A curated edit of silk sarees and handcrafted jewelry",
+    text: "Carefully picked fabrics and neat stitching in every shirt",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
         <path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z" strokeLinejoin="round" />
@@ -80,8 +31,8 @@ const features = [
     ),
   },
   {
-    title: "Fast Shipping",
-    text: "Free delivery on orders above ₹4,000",
+    title: "Sizes 36 to 44",
+    text: "Half sleeve and full sleeve shirts in every size",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
         <path d="M3 7h11v9H3z" strokeLinejoin="round" />
@@ -93,7 +44,7 @@ const features = [
   },
   {
     title: "Secure Payment",
-    text: "100% protected checkout — cards, UPI & wallets",
+    text: "Protected checkout — cards, UPI & wallets",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
         <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z" strokeLinejoin="round" />
@@ -102,7 +53,7 @@ const features = [
   },
   {
     title: "Customer Care",
-    text: "Here for you Monday through Saturday",
+    text: "Call 99949 76200 or 73583 30988",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
         <path d="M4 12a8 8 0 0 1 16 0" />
@@ -140,7 +91,7 @@ const HomeProduct = () => {
           : [];
         setHotLoom(loomProducts);
       } catch (error) {
-        console.error("Error fetching Hot of the Loom products:", error);
+        console.error("Error fetching trending shirts:", error);
         setHotLoom([]);
       } finally {
         setLoading(false);
@@ -172,10 +123,10 @@ const HomeProduct = () => {
 
   return (
     <section className="homeproduct-section" id="offers">
-      {/* Hot of the Loom — live API data, 5 per row */}
+      {/* Trending Shirts — live API data, 5 per row */}
       <div className="section-heading">
-        <span className="eyebrow">Fresh Off The Loom</span>
-        <h2>Hot of the Loom</h2>
+        <span className="eyebrow">Fresh Picks</span>
+        <h2>Trending Shirts</h2>
         <div className="ornament">
           <span className="ornament-line" />
           <span className="ornament-dot">✦</span>
@@ -195,7 +146,7 @@ const HomeProduct = () => {
                 ? product.attributes[0]
                 : null;
 
-            const imageUrl = firstAttr?.image_url || "/ass/placeholder.jpg";
+            const imageUrl = firstAttr?.image_url || FALLBACK_IMG;
 
             const hasOffer =
               product.offerPrice &&
@@ -208,7 +159,7 @@ const HomeProduct = () => {
                 <div className="image-wrap">
                   <img
                     src={imageUrl}
-                    alt={product.name || "Saree"}
+                    alt={product.name || "Shirt"}
                     width={350}
                     height={500}
                     className="product-image"
@@ -239,7 +190,7 @@ const HomeProduct = () => {
             );
           })
         ) : (
-          <p className="state-msg">No Hot Loom products available at the moment.</p>
+          <p className="state-msg">No shirts available at the moment.</p>
         )}
       </div>
 
@@ -249,11 +200,11 @@ const HomeProduct = () => {
         </Link>
       </div> */}
 
-      {/* Shop By Occasion — 10 items (1–5 -> /product, 6–10 -> /jew) */}
+      {/* Shop By Style — 10 items (all -> /product) */}
       <div className="wrap">
         <div className="section-heading">
-          <span className="eyebrow">Curated Edits</span>
-          <h2>Shop By Occasion</h2>
+          <span className="eyebrow">Find Your Fit</span>
+          <h2>Shop By Style</h2>
           <div className="ornament">
             <span className="ornament-line" />
             <span className="ornament-dot">✦</span>
@@ -311,7 +262,7 @@ const HomeProduct = () => {
             <p className="state-msg">Loading products...</p>
           ) : bestsellers.length > 0 ? (
             bestsellers.map((product) => {
-              const imageUrl = product.image_url || "/ass/placeholder.jpg";
+              const imageUrl = product.image_url || FALLBACK_IMG;
 
               const hasOffer =
                 product.offerPrice &&
@@ -324,7 +275,7 @@ const HomeProduct = () => {
                   <div className="image-wrap">
                     <img
                       src={imageUrl}
-                      alt={product.name || "Saree"}
+                      alt={product.name || "Shirt"}
                       width={350}
                       height={500}
                       className="product-image"
@@ -360,16 +311,16 @@ const HomeProduct = () => {
         </div>
       </div>
 
-      {/* Dual banner — Sarees / Jewelry */}
+      {/* Dual banner — Half Sleeve / Full Sleeve */}
       <div className="banner-duo">
         <div
           className="banner-card"
-          style={{ backgroundImage: `url(${IMG.bannerSaree})` }}
+          style={{ backgroundImage: `url(${BANNER_IMG.halfSleeve})` }}
         >
           <div className="banner-contents">
             <span className="banner-eyebrow">Collection</span>
-            <h3>Sarees</h3>
-            <p>Discover our traditional and elegant sarees.</p>
+            <h3>Half Sleeve</h3>
+            <p>Light, fresh shirts for warm days. Sizes 36 to 44.</p>
             <Link to="/product" className="banner-btn">
               Discover
             </Link>
@@ -378,13 +329,13 @@ const HomeProduct = () => {
 
         <div
           className="banner-card"
-          style={{ backgroundImage: `url(${IMG.bannerJewelry})` }}
+          style={{ backgroundImage: `url(${BANNER_IMG.fullSleeve})` }}
         >
           <div className="banner-contents">
-            <span className="banner-eyebrow">Indian</span>
-            <h3>Jewelry</h3>
-            <p>Jhumkas, necklaces and more to elevate your style.</p>
-            <Link to="/jew" className="banner-btn">
+            <span className="banner-eyebrow">Collection</span>
+            <h3>Full Sleeve</h3>
+            <p>Sharp shirts for work and functions. Sizes 36 to 44.</p>
+            <Link to="/product" className="banner-btn">
               Discover
             </Link>
           </div>

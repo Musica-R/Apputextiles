@@ -46,7 +46,7 @@ const ProductModal = ({ product, onClose }) => {
         const shuffled = [...pool].sort(() => Math.random() - 0.5);
         if (!cancelled) setRelatedProducts(shuffled.slice(0, 5));
       } catch (err) {
-        console.error("Failed to load related sarees:", err);
+        console.error("Failed to load related shirts:", err);
         if (!cancelled) setRelatedProducts([]);
       } finally {
         if (!cancelled) setRelatedLoading(false);
