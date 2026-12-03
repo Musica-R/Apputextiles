@@ -40,13 +40,13 @@ const heroSlides = [
 /* ===== SHOP-BY-CATEGORY (shirts only) =====
    Every category opens the shirts shop at /product */
 const categories = [
-  { name: "Half Sleeve Shirts", to: "/product", src: CATEGORY_IMG.halfSleeve },
-  { name: "Full Sleeve Shirts", to: "/product", src: CATEGORY_IMG.fullSleeve },
-  { name: "Formal Shirts", to: "/product", src: CATEGORY_IMG.formal },
-  { name: "Casual Shirts", to: "/product", src: CATEGORY_IMG.casual },
-  { name: "Check Shirts", to: "/product", src: CATEGORY_IMG.checks },
-  { name: "Plain Shirts", to: "/product", src: CATEGORY_IMG.plain },
-  { name: "Premium Shirts", to: "/product", src: CATEGORY_IMG.premium },
+  { name: "Half Sleeve Shirts", to: "/product", src: "/ass/new1.jpg"},
+  { name: "Full Sleeve Shirts", to: "/product", src: "/ass/new2.jpg" },
+  { name: "Formal Shirts", to: "/product", src: "/ass/new3.jpg" },
+  { name: "Casual Shirts", to: "/product", src: "/ass/new4.jpg" },
+  { name: "Check Shirts", to: "/product", src: "/ass/new5.jpg" },
+  { name: "Plain Shirts", to: "/product", src: "/ass/new6.jpg" },
+  { name: "Premium Shirts", to: "/product", src: "/ass/new7.jpg" },
 ];
 
 export default function MainHero() {
@@ -110,7 +110,7 @@ export default function MainHero() {
                     </div>
 
                     <div className="hero-trust">
-                      👕 Sizes 36–44 &nbsp;|&nbsp; 🧵 Half &amp; Full Sleeve &nbsp;|&nbsp; 🔒 Secure Payment
+                      Sizes 36–44 &nbsp;|&nbsp; Half &amp; Full Sleeve &nbsp;|&nbsp; Secure Payment
                     </div>
                   </div>
                 </div>

@@ -9,7 +9,7 @@ import WhyShopHub from "./WhyShopHub";
 import { img as shirtImg } from "../data/images";
 
 
-const API_URL = process.env.REACT_APP_API_URL || "https://mediumorchid-rhinoceros-818505.hostingersite.com";
+const API_URL = process.env.REACT_APP_API_URL || "https://mannered-firebrick-lobster-67.hostingersite.com";
 
 // The UI shows friendly issue labels, but the API expects one of a
 // fixed set of requestType values — map one to the other here.
@@ -24,10 +24,10 @@ const ISSUE_TYPE_TO_REQUEST_TYPE = {
 
 
 const GALLERY = [
-  { src: shirtImg("whiteHanger", 500, 500), alt: "White shirt on a hanger" },
-  { src: shirtImg("checkModel", 500, 500), alt: "Checked shirt" },
-  { src: shirtImg("blueModel", 500, 500), alt: "Blue shirt" },
-  { src: shirtImg("blackModel", 500, 500), alt: "Black shirt" },
+  { src: "/ass/home1.jpg", alt: "White shirt on a hanger" },
+  { src: "/ass/home2.jpg", alt: "Checked shirt" },
+  { src: "/ass/home3.jpg", alt: "Blue shirt" },
+  { src: "/ass/home4.jpg", alt: "Black shirt" },
 ];
 
 // Max attachment size the API accepts (5MB), enforced client-side so
@@ -265,7 +265,7 @@ export default function Contact() {
             </p>
             <img
               className="contact-feature-img"
-              src={shirtImg("whiteModel", 700, 500)}
+              src="/ass/contact.jpg"
               alt="Blue Star Mens Wear shirt"
             />
           </div>
@@ -431,34 +431,6 @@ export default function Contact() {
           </div>
         ))}
       </div>
-
-      {/* NEWSLETTER */}
-      <div className="newsletter-bar">
-        <div className="newsletter-left">
-          <div className="newsletter-icon">
-            <FiMail />
-          </div>
-          <div className="newsletter-text">
-            <h4>Stay Updated with Laranya Trends</h4>
-            <p>
-              Subscribe to get special offers, new arrivals & exclusive
-              updates straight to your inbox.
-            </p>
-          </div>
-        </div>
-
-        <form className="newsletter-form" onSubmit={handleNewsletterSubmit}>
-          <input
-            type="email"
-            placeholder="Enter your email address"
-            value={newsletterEmail}
-            onChange={(e) => setNewsletterEmail(e.target.value)}
-            required
-          />
-          <button type="submit">Subscribe</button>
-        </form>
-      </div>
-      <br /> <br />
     </section>
   );
 }

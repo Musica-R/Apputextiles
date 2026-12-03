@@ -13,7 +13,7 @@ const PRICE_PRESETS = [
   { label: "Above ₹1499", min: 1499, max: Infinity },
 ];
 
-const API_URL = process.env.REACT_APP_API_URL || "https://mediumorchid-rhinoceros-818505.hostingersite.com";
+const API_URL = process.env.REACT_APP_API_URL || "https://mannered-firebrick-lobster-67.hostingersite.com";
 
 const SORT_OPTIONS = [
   { value: "popularity", label: "Popularity" },

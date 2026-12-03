@@ -7,16 +7,16 @@ const API_URL = process.env.REACT_APP_API_URL;
 
 /* Shop By Style — all pictures are online (see ../data/images.js) */
 const productss = [
-  { id: 1, name: "Half Sleeve Shirts", image: img("whiteHanger", 700, 900), to: "/product" },
-  { id: 2, name: "Full Sleeve Shirts", image: img("blueModel", 700, 900), to: "/product" },
-  { id: 3, name: "Formal Shirts", image: img("whiteModel", 700, 900), to: "/product" },
-  { id: 4, name: "Casual Shirts", image: img("checkModel", 700, 900), to: "/product" },
-  { id: 5, name: "Check Shirts", image: img("greyStripe", 700, 900), to: "/product" },
-  { id: 6, name: "Plain Shirts", image: img("blackModel", 700, 900), to: "/product" },
-  { id: 7, name: "Office Wear", image: img("whiteModel", 700, 900), to: "/product" },
-  { id: 8, name: "Function Wear", image: img("blackModel", 700, 900), to: "/product" },
-  { id: 9, name: "Everyday Shirts", image: img("whiteHanger", 700, 900), to: "/product" },
-  { id: 10, name: "Premium Shirts", image: img("blueModel", 700, 900), to: "/product" },
+  { id: 1, name: "Half Sleeve Shirts", image: "/ass/Shirt1.jpg", to: "/product" },
+  { id: 2, name: "Full Sleeve Shirts", image: "/ass/Shirt2.jpg", to: "/product" },
+  { id: 3, name: "Formal Shirts", image: "/ass/Shirt3.jpg", to: "/product" },
+  { id: 4, name: "Casual Shirts", image: "/ass/Shirt4.jpg", to: "/product" },
+  { id: 5, name: "Check Shirts", image: "/ass/Shirt5.jpg", to: "/product" },
+  { id: 6, name: "Plain Shirts", image: "/ass/Shirt6.jpg", to: "/product" },
+  { id: 7, name: "Office Wear", image: "/ass/Shirt7.jpg", to: "/product" },
+  { id: 8, name: "Function Wear", image: "/ass/Shirt8.jpg", to: "/product" },
+  { id: 9, name: "Everyday Shirts", image: "/ass/Shirt9.jpg", to: "/product" },
+  { id: 10, name: "Premium Shirts", image: "/ass/Shirt10.jpg", to: "/product" },
 ];
 
 /* Feature strip content */

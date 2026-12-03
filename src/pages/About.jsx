@@ -7,7 +7,7 @@ const offerings = [
   {
     name: "Half Sleeve Shirts",
     tag: "Light & Easy",
-    src: img("whiteHanger", 900, 1100),
+    src: "/ass/Shirt1.jpg",
     desc: "Light, breathable half sleeve shirts for warm days, daily work and relaxed outings, available in sizes 36, 38, 40, 42 and 44.",
     link: "/product",
     cta: "Shop Half Sleeve",
@@ -15,7 +15,7 @@ const offerings = [
   {
     name: "Full Sleeve Shirts",
     tag: "Sharp & Smart",
-    src: img("blackModel", 900, 1100),
+    src: "/ass/Shirt2.jpg",
     desc: "Neat full sleeve shirts for office, functions and festive days, available in sizes 36, 38, 40, 42 and 44.",
     link: "/product",
     cta: "Shop Full Sleeve",
@@ -25,22 +25,22 @@ const offerings = [
 /* ===== OUR GALLERY — a look at the shirts ===== */
 const gallery = [
   {
-    src: img("whiteModel", 800, 1000),
+    src: "/ass/5.jpeg",
     alt: "Model wearing a crisp white shirt",
     caption: "Crisp Whites",
   },
   {
-    src: img("checkModel", 800, 1000),
+    src: "/ass/6.jpeg",
     alt: "Model wearing a checked shirt",
     caption: "Everyday Checks",
   },
   {
-    src: img("blueModel", 800, 1000),
+    src: "/ass/7.jpeg",
     alt: "Model wearing a blue shirt",
     caption: "Cool Blues",
   },
   {
-    src: img("blackModel", 800, 1000),
+    src: "/ass/8.jpeg",
     alt: "Model wearing a black shirt",
     caption: "Smart Blacks",
   },
@@ -52,9 +52,10 @@ export default function About() {
       {/* ===== OUR STORY — image left, content right ===== */}
       <section className="about-story">
         <div className="about-story-media">
+         
           <div className="about-frame">
             <img
-              src={img("whiteModel", 1000, 1250)}
+              src="/ass/banner1.webp"
               alt="Blue Star Mens Wear shirt"
               loading="lazy"
             />
@@ -146,7 +147,6 @@ export default function About() {
           {gallery.map((item) => (
             <div className="about-gallery-item" key={item.caption}>
               <img src={item.src} alt={item.alt} loading="lazy" />
-              <span className="about-gallery-caption">{item.caption}</span>
             </div>
           ))}
         </div>

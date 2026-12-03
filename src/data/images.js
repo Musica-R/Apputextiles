@@ -1,12 +1,3 @@
-/* =========================================================
-   ONLINE IMAGES — Appu Textiles / Blue Star Mens Wear
-   ---------------------------------------------------------
-   No local image files are used anywhere in this project.
-   Every picture comes from this one file (free-to-use Unsplash
-   photos of men's shirts). To change a picture, just replace the
-   photo id below — every page picks it up automatically.
-   ========================================================= */
-
 const BASE = "https://images.unsplash.com/photo-";
 
 /* Unsplash photo ids (all men's shirt / menswear photos) */
@@ -40,9 +31,9 @@ export const FALLBACK_IMG =
 
 /* Ready-made sets used across the site */
 export const HERO_SLIDES = [
-  img("whiteModel", 1800, 1100),
-  img("blackModel", 1800, 1100),
-  img("checkModel", 1800, 1100),
+  "/ass/banner1.webp",
+   "/ass/banner2.webp",
+   "/ass/banner3.webp",
 ];
 
 export const CATEGORY_IMG = {
@@ -56,7 +47,7 @@ export const CATEGORY_IMG = {
 };
 
 export const BANNER_IMG = {
-  halfSleeve: img("whiteHanger", 1200, 700),
-  fullSleeve: img("blackModel", 1200, 700),
-  page: img("checkModel", 1920, 700),
+  halfSleeve: "/ass/banner4.png",
+  fullSleeve: "/ass/banner5.png",
+  page: "/ass/banner4.png",
 };

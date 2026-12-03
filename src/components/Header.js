@@ -13,16 +13,35 @@ const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [user, setUser] = useState(null);
 
-  // Load user from localStorage on mount
-  useEffect(() => {
+  // Read the logged-in user from localStorage
+  const loadUser = () => {
     const stored = localStorage.getItem("user");
     if (stored) {
       try {
         setUser(JSON.parse(stored));
       } catch {
         localStorage.removeItem("user");
+        setUser(null);
       }
+    } else {
+      setUser(null);
     }
+  };
+
+  // Re-check on every route change (login -> navigate triggers this)
+  useEffect(() => {
+    loadUser();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.pathname]);
+
+  // Also react to login / logout / profile-update events and other tabs
+  useEffect(() => {
+    window.addEventListener("userChanged", loadUser);
+    window.addEventListener("storage", loadUser);
+    return () => {
+      window.removeEventListener("userChanged", loadUser);
+      window.removeEventListener("storage", loadUser);
+    };
   }, []);
 
   const handleProfileClick = () => {
@@ -57,15 +76,20 @@ const Header = () => {
 
         <div className="header-container">
           {/* Logo */}
-          <div className="logo">
-            <span className="logo-mark" aria-hidden="true">
-              <FaStar size={22} />
+          <Link to="/" className="logo" aria-label="Appu Textiles - Home">
+            <span className="logo-mark">
+              <img
+                src="/ass/logo1.png"
+                alt="Appu Textiles logo"
+                className="logo-img"
+                draggable="false"
+              />
             </span>
-            <Link to="/" className="logo-link">
-              <span className="logo-text">Blue Star</span>
+            <span className="logo-link">
+              <span className="logo-text">Appu Textiles</span>
               <span className="logo-subtext">Mens Wear</span>
-            </Link>
-          </div>
+            </span>
+          </Link>
 
           {/* Desktop Nav */}
           <div className="sub-header">

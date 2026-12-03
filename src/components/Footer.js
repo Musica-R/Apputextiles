@@ -17,7 +17,7 @@ const Footer = () => {
       <div className="footer-container">
         {/* Footer Columns */}
         <div className="footer-column">
-          <h3 className="footer-title">Blue Star Mens Wear</h3>
+          <h3 className="footer-title">Appu Textiles Mens Wear</h3>
           <p className="footer-text">
             Appu Textiles — quality men's shirts in half sleeve and full sleeve,
             sizes 36 to 44, made for everyday comfort and a sharp finish.

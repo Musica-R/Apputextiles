@@ -21,7 +21,7 @@ import { MdOutlineReportProblem } from "react-icons/md";
 import { MdClose } from "react-icons/md";
 import { useCart } from "../context/CartContext";
 
-const BASE_API = "https://mediumorchid-rhinoceros-818505.hostingersite.com";
+const BASE_API = "https://mannered-firebrick-lobster-67.hostingersite.com";
 const ORDERS_API = `${BASE_API}/orders/get-user-order`;
 const UPDATE_CUSTOMER_API = `${BASE_API}/users/update-customer`;
 const PROFILE_STATS_API = `${BASE_API}/users/profile-stats`;
@@ -92,6 +92,7 @@ const ProfilePage = () => {
       });
     } catch {
       localStorage.removeItem("user");
+      window.dispatchEvent(new Event("userChanged"));
       navigate("/login", { replace: true });
     }
   }, [navigate]);
@@ -208,6 +209,7 @@ const ProfilePage = () => {
   const handleLogout = () => {
   clearCartOnLogout(); // cart erased only on logout
   localStorage.removeItem("user");
+  window.dispatchEvent(new Event("userChanged"));
   navigate("/login", { replace: true });
 };
 
@@ -254,6 +256,7 @@ const ProfilePage = () => {
 
       setUser(updatedUser);
       localStorage.setItem("user", JSON.stringify(updatedUser));
+      window.dispatchEvent(new Event("userChanged"));
       setSaveSuccess("Profile updated successfully.");
       setIsEditing(false);
     } catch (err) {

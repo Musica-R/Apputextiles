@@ -36,7 +36,7 @@
     align-items: center;
     padding: 1.5rem;
     border-bottom: 2px solid #f0f0f0;
-    background: linear-gradient(135deg, #111111 0%, #b8895f 100%);
+    background: linear-gradient(135deg, #111111 0%, #000000 100%);
     color: white;
 }
 
@@ -213,7 +213,7 @@
 
 .checkout-btn {
     width: 100%;
-    background: linear-gradient(135deg, #111111 0%, #b8895f 100%);
+    background: linear-gradient(135deg, #111111 0%, #000000 100%);
     color: white;
     border: none;
     padding: 1rem;

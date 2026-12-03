@@ -5,7 +5,7 @@ import Cart from "../components/Cart";
 // import MobileArrow from "../components/MobileArrow";
 import PaymentButton from "../components/PaymentButton";
 
-const ORDER_API = "https://mediumorchid-rhinoceros-818505.hostingersite.com/orders/create-order";
+const ORDER_API = "https://mannered-firebrick-lobster-67.hostingersite.com/orders/create-order";
 const WHATSAPP_NUMBER = "919994976200";
 const REDIRECT_SECONDS = 5;
 

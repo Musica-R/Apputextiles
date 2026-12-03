@@ -8,7 +8,7 @@ import { FALLBACK_IMG } from "../data/images";
 const SHIRT_SIZES = [36, 38, 40, 42, 44];
 const SLEEVE_TYPES = ["Half Sleeve", "Full Sleeve"];
 
-const API_URL = process.env.REACT_APP_API_URL || "https://mediumorchid-rhinoceros-818505.hostingersite.com";
+const API_URL = process.env.REACT_APP_API_URL || "https://mannered-firebrick-lobster-67.hostingersite.com";
 
 const LOW_STOCK_THRESHOLD = 5;
 

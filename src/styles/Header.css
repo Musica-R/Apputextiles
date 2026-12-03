@@ -104,42 +104,52 @@
 .logo {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 12px;
   cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  flex-shrink: 0;
   transition: transform 0.3s ease;
 }
 
 .logo:hover {
-  transform: scale(1.05);
+  transform: scale(1.03);
 }
 
-.logo-icon {
-  font-size: 2rem;
-}
-
-.emoji{
-  border-radius: 50%;
-}
-
-/* Blue Star logo mark (inline SVG — no image file) */
+/* Round logo badge */
 .logo-mark {
-  width: 46px;
-  height: 46px;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
-  background: #111111;
-  color: #e6d3bd;
+  background: #ffffff;
+  border: 1.5px solid #111111;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  overflow: hidden;
+  padding: 3px;
+  box-sizing: border-box;
 }
 
+.logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+  display: block;
+  user-select: none;
+}
+
+/* Brand text block */
 .logo-link {
-  text-decoration: none;
   display: flex;
   flex-direction: column;
-  line-height: 1.1;
-  margin-left: 8px;
+  align-items: flex-start;
+  justify-content: center;
+  line-height: 1.15;
+  text-decoration: none;
 }
 
 .logo-text {
@@ -150,16 +160,18 @@
   text-transform: uppercase;
   letter-spacing: 3px;
   color: #111111;
+  white-space: nowrap;
 }
 
-/* Tagline — tan/bronze accent under the logo */
+/* Tagline - tan/bronze accent under the brand name */
 .logo-subtext {
   font-family: "Inter", sans-serif;
   font-size: 10px;
   letter-spacing: 3.5px;
   text-transform: uppercase;
   color: #8a5a3b;
-  text-align: center;
+  margin-top: 3px;
+  white-space: nowrap;
 }
 
 /* Navigation */
@@ -385,7 +397,7 @@
 @media (max-width: 1024px) {
 
   .header-container {
-    padding: 0 1.5rem;
+    padding: 8px 1.5rem;
     gap: 1.5rem;
   }
 
@@ -395,6 +407,11 @@
 
   .logo-text {
     font-size: 22px;
+  }
+
+  .logo-mark {
+    width: 48px;
+    height: 48px;
   }
 
   .auth-link {
@@ -421,8 +438,22 @@
     display: none;
   }
 
+  .logo {
+    gap: 10px;
+  }
+
+  .logo-mark {
+    width: 44px;
+    height: 44px;
+  }
+
   .logo-text {
     font-size: 20px;
+    letter-spacing: 2px;
+  }
+
+  .logo-subtext {
+    letter-spacing: 3px;
   }
 
   .cart-button,
@@ -486,7 +517,7 @@
   }
 
   .header-container {
-    padding: 0 1rem;
+    padding: 6px 1rem;
     gap: 0.75rem;
   }
 
@@ -494,13 +525,25 @@
     display: none;
   }
 
+  .logo {
+    gap: 8px;
+  }
+
+  .logo-mark {
+    width: 38px;
+    height: 38px;
+    padding: 2px;
+  }
+
   .logo-text {
-    font-size: 16px;
+    font-size: 15px;
+    letter-spacing: 1.5px;
   }
 
   .logo-subtext {
-    font-size: 9px;
+    font-size: 8px;
     letter-spacing: 2px;
+    margin-top: 2px;
   }
 
   .cart-button,

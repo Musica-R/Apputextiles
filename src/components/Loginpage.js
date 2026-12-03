@@ -89,6 +89,7 @@ const LoginPage = () => {
 
       const user = res.data.data;
       localStorage.setItem("user", JSON.stringify(user));
+      window.dispatchEvent(new Event("userChanged"));
 
       refreshCartUser(); // load this user's saved cart + merge guest cart
 
@@ -138,7 +139,7 @@ const LoginPage = () => {
   return (
     <div className="lav-auth-page">
       {/* ---------------- LEFT: BRAND PANEL ---------------- */}
-      <div className="lav-auth-left" style={{ backgroundImage: `url(${img("blackModel", 1200, 1600)})` }}>
+      <div className="lav-auth-left" style={{ backgroundImage: `url("/ass/login.png")` }}>
         <div className="lav-auth-left-overlay" />
       </div>
 
