@@ -6,7 +6,7 @@ import Cart from "../components/Cart";
 import PaymentButton from "../components/PaymentButton";
 
 const ORDER_API = "https://mannered-firebrick-lobster-67.hostingersite.com/orders/create-order";
-const WHATSAPP_NUMBER = "919994976200";
+const WHATSAPP_NUMBER = "918610766168";
 const REDIRECT_SECONDS = 5;
 
 export default function Addtocart() {

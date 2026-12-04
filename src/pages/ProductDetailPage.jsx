@@ -4,9 +4,30 @@ import { useCart } from "../context/CartContext";
 import "../styles/ProductDetail.css";
 import { FALLBACK_IMG } from "../data/images";
 
-/* Sizes and sleeve styles sold by Blue Star Mens Wear */
-const SHIRT_SIZES = [36, 38, 40, 42, 44];
-const SLEEVE_TYPES = ["Half Sleeve", "Full Sleeve"];
+/* Sleeve + sizes now come from the API variant:
+   sleeve -> attribute.blouseLength ("Full sleeve" / "Half sleeve")
+   sizes  -> attribute.size ("38,40,44") */
+const getSleeveLabel = (attr) => {
+  const raw = attr?.blouseLength ?? attr?.sleeve ?? attr?.sleeveType;
+  // lowercase + letters only, so "H / S", "h-s", "H.S" all become "hs"
+  const key = String(raw ?? "").toLowerCase().replace(/[^a-z]/g, "");
+  if (!key) return "";
+  if (/^(h|half|short|ss)/.test(key)) return "Half Sleeve";
+  if (/^(f|full|long|ls)/.test(key)) return "Full Sleeve";
+  return "";
+};
+
+const parseSizes = (raw) =>
+  String(raw ?? "")
+    .split(/[,;/|\s]+/)
+    .map((x) => x.trim().toUpperCase())
+    .filter(Boolean)
+    .sort((a, b) => {
+      const na = Number(a);
+      const nb = Number(b);
+      if (!Number.isNaN(na) && !Number.isNaN(nb)) return na - nb;
+      return a.localeCompare(b);
+    });
 
 const API_URL = process.env.REACT_APP_API_URL || "https://mannered-firebrick-lobster-67.hostingersite.com";
 
@@ -165,12 +186,14 @@ const ProductDetailPage = () => {
   const hasDiscount = offerPrice !== null && offerPrice < price;
   const discountPercent = rawDiscount ? Number(rawDiscount) : null;
 
+  // Sleeve + sizes of the selected variant (from the API)
+  const sleeveLabel = getSleeveLabel(activeAttribute);
+  const sizeList = parseSizes(activeAttribute?.size);
+
   // Variant-specific spec fields
   const specs = [
     { label: "Fabric", value: activeAttribute?.fabric },
     { label: "Pattern", value: activeAttribute?.work },
-    { label: "Sleeve", value: activeAttribute?.sleeve || activeAttribute?.sleeveType },
-    { label: "Size", value: activeAttribute?.size },
     { label: "Weight", value: activeAttribute?.weight },
     { label: "Occasion", value: activeAttribute?.occasion },
     { label: "SKU", value: activeAttribute?.sku },
@@ -269,7 +292,7 @@ const ProductDetailPage = () => {
               ) : null}
             </div>
 
-            {/* Variant-specific specs — fabric, pattern, sleeve, size, occasion, sku */}
+            {/* Variant-specific specs — fabric, pattern, occasion, sku */}
             {specs.length > 0 && (
               <div className="product-detail-specs">
                 {specs.map((spec) => (
@@ -281,25 +304,29 @@ const ProductDetailPage = () => {
               </div>
             )}
 
-            {/* Static shirt info — sizes and sleeve styles */}
-            <div className="product-detail-shirt-info">
-              <div className="shirt-info-row">
-                <span className="shirt-info-label">Sizes</span>
-                <span className="shirt-info-chips">
-                  {SHIRT_SIZES.map((sz) => (
-                    <span className="shirt-chip" key={sz}>{sz}</span>
-                  ))}
-                </span>
+            {/* Sleeve + sizes of the selected variant — straight from the API */}
+            {(sizeList.length > 0 || sleeveLabel) && (
+              <div className="product-detail-shirt-info">
+                {sizeList.length > 0 && (
+                  <div className="shirt-info-row">
+                    <span className="shirt-info-label">Sizes</span>
+                    <span className="shirt-info-chips">
+                      {sizeList.map((sz) => (
+                        <span className="shirt-chip" key={sz}>{sz}</span>
+                      ))}
+                    </span>
+                  </div>
+                )}
+                {sleeveLabel && (
+                  <div className="shirt-info-row">
+                    <span className="shirt-info-label">Sleeve</span>
+                    <span className="shirt-info-chips">
+                      <span className="shirt-chip wide">{sleeveLabel}</span>
+                    </span>
+                  </div>
+                )}
               </div>
-              <div className="shirt-info-row">
-                <span className="shirt-info-label">Sleeve</span>
-                <span className="shirt-info-chips">
-                  {SLEEVE_TYPES.map((st) => (
-                    <span className="shirt-chip wide" key={st}>{st}</span>
-                  ))}
-                </span>
-              </div>
-            </div>
+            )}
 
             {stockQty !== null && (
               <p

@@ -1,4 +1,6 @@
+import { Link } from "react-router-dom";
 import "../styles/whyshophub.css";
+import { FALLBACK_IMG } from "../data/images";
 
 export default function WhyShopHub() {
   const features = [
@@ -44,6 +46,24 @@ export default function WhyShopHub() {
     },
   ];
 
+  const textileHighlights = [
+    "Plain, checked & printed shirts",
+    "White linen & colour plain linen",
+    "Half & full sleeve, sizes 36–44",
+    "Neat stitching, lasting finish",
+  ];
+
+  const textileImages = [
+    { src: "/ass/home1.jpg", alt: "White shirt fabric" },
+    { src: "/ass/home2.jpg", alt: "Checked shirt fabric" },
+    { src: "/ass/home3.jpg", alt: "Blue shirt fabric" },
+  ];
+
+  const onImgError = (e) => {
+    e.currentTarget.onerror = null;
+    e.currentTarget.src = FALLBACK_IMG;
+  };
+
   return (
     <section className="why-shophub">
       <div className="why-container">
@@ -68,6 +88,43 @@ export default function WhyShopHub() {
               <p>{item.desc}</p>
             </div>
           ))}
+        </div>
+
+        {/* ===== ABOUT OUR TEXTILES — image collage + overview ===== */}
+        <div className="why-textile">
+          <div className="why-textile-media">
+            <div className="why-textile-img why-textile-img--main">
+              <img src={textileImages[0].src} alt={textileImages[0].alt} loading="lazy" onError={onImgError} />
+            </div>
+            <div className="why-textile-img why-textile-img--top">
+              <img src={textileImages[1].src} alt={textileImages[1].alt} loading="lazy" onError={onImgError} />
+            </div>
+            <div className="why-textile-img why-textile-img--bottom">
+              <img src={textileImages[2].src} alt={textileImages[2].alt} loading="lazy" onError={onImgError} />
+            </div>
+            <span className="why-textile-badge">
+              Appu Textiles
+              <small>Kolathur · Salem</small>
+            </span>
+          </div>
+
+          <div className="why-textile-body">
+            <span className="why-textile-eyebrow">About Our Textiles</span>
+            <h3 className="why-textile-title">Fabrics That Feel Good All Day</h3>
+            <span className="why-textile-rule" />
+            <p className="why-textile-text">
+              Appu Textiles is the home of Blue Star Mens Wear in Kolathur, Salem.
+              We bring together shirt fabrics that feel good all day — soft cotton
+              plains, bold checks, lively prints and breathable linen — stitched
+              neatly and finished to hold their shape wash after wash.
+            </p>
+            <ul className="why-textile-tags">
+              {textileHighlights.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
+            <Link to="/product" className="why-textile-btn">Explore Our Shirts</Link>
+          </div>
         </div>
       </div>
     </section>

@@ -252,3 +252,247 @@
     color: #111111;
   }
 }
+
+/* =========================
+   ABOUT OUR TEXTILES — image collage + overview
+========================= */
+.why-textile {
+  margin: 70px auto 0;
+  max-width: 1200px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 60px;
+  text-align: left;
+}
+
+/* --- image collage --- */
+.why-textile-media {
+  position: relative;
+  height: 480px;
+}
+
+.why-textile-img {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #efe8df;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.14);
+  border: 4px solid #fff;
+  transition: transform 0.4s ease;
+}
+
+.why-textile-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.why-textile-img:hover img {
+  transform: scale(1.06);
+}
+
+.why-textile-img--main {
+  left: 0;
+  top: 0;
+  width: 66%;
+  height: 78%;
+}
+
+.why-textile-img--top {
+  right: 0;
+  top: 26px;
+  width: 40%;
+  height: 40%;
+}
+
+.why-textile-img--bottom {
+  right: 6%;
+  bottom: 0;
+  width: 46%;
+  height: 40%;
+}
+
+.why-textile-badge {
+  position: absolute;
+  left: 8%;
+  bottom: 14px;
+  z-index: 2;
+  background: #111111;
+  color: #e6d3bd;
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  padding: 14px 22px;
+  border-radius: 12px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+}
+
+.why-textile-badge small {
+  font-family: "Inter", sans-serif;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #f1ebe3;
+  margin-top: 4px;
+}
+
+/* --- text side --- */
+.why-textile-eyebrow {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #111111;
+  margin-bottom: 8px;
+}
+
+.why-textile-title {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  line-height: 1.25;
+  color: #111111;
+  margin: 0;
+}
+
+.why-textile-rule {
+  display: block;
+  width: 60px;
+  height: 2px;
+  background: #e6d3bd;
+  margin: 18px 0 20px;
+}
+
+.why-textile-text {
+  font-size: 15.5px;
+  line-height: 1.85;
+  color: #6f6a64;
+  margin: 0 0 24px;
+}
+
+.why-textile-tags {
+  list-style: none;
+  margin: 0 0 30px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 16px;
+}
+
+.why-textile-tags li {
+  position: relative;
+  padding-left: 26px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #111111;
+}
+
+.why-textile-tags li::before {
+  content: "✦";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #b08a63;
+  font-size: 13px;
+}
+
+.why-textile-btn {
+  display: inline-block;
+  background: #111111;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-decoration: none;
+  padding: 14px 32px;
+  border-radius: 999px;
+  border: 1.5px solid #111111;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.why-textile-btn:hover {
+  background: #e6d3bd;
+  color: #111111;
+}
+
+@media (max-width: 1024px) {
+  .why-textile {
+    gap: 36px;
+    margin-top: 56px;
+  }
+
+  .why-textile-media {
+    height: 400px;
+  }
+
+  .why-textile-title {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 768px) {
+  .why-textile {
+    grid-template-columns: 1fr;
+    gap: 34px;
+    margin-top: 44px;
+    text-align: center;
+  }
+
+  .why-textile-media {
+    height: 360px;
+    max-width: 480px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .why-textile-rule {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .why-textile-tags {
+    text-align: left;
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .why-textile-title {
+    font-size: 25px;
+  }
+
+  .why-textile-text {
+    font-size: 14.5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .why-textile-media {
+    height: 300px;
+  }
+
+  .why-textile-badge {
+    font-size: 15px;
+    padding: 10px 16px;
+  }
+
+  .why-textile-tags {
+    grid-template-columns: 1fr;
+  }
+
+  .why-textile-title {
+    font-size: 22px;
+  }
+}

@@ -207,11 +207,11 @@ const ProfilePage = () => {
   }, [activeTab, user]);
 
   const handleLogout = () => {
-  clearCartOnLogout(); // cart erased only on logout
-  localStorage.removeItem("user");
-  window.dispatchEvent(new Event("userChanged"));
-  navigate("/login", { replace: true });
-};
+    clearCartOnLogout(); // cart erased only on logout
+    localStorage.removeItem("user");
+    window.dispatchEvent(new Event("userChanged"));
+    navigate("/login", { replace: true });
+  };
 
   const handleFormChange = (e) => {
     const { name, value } = e.target;
@@ -594,6 +594,11 @@ const ProfilePage = () => {
                       {report.message && (
                         <p className="lav-profile-issue-message">{cleanText(report.message)}</p>
                       )}
+
+
+                      <p className="lav-profile-issue-message">
+                        Admin Reply: {report.adminNotes || "-"}
+                      </p>
 
                       {report.order && (
                         <div className="lav-profile-issue-order">

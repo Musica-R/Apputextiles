@@ -23,9 +23,38 @@ const SORT_OPTIONS = [
   { value: "discount", label: "Highest Discount" },
 ];
 
-/* Shirt sizes and sleeve styles sold by Blue Star Mens Wear */
-const SHIRT_SIZES = ["36", "38", "40", "42", "44"];
-const SLEEVE_OPTIONS = ["Half Sleeve", "Full Sleeve"];
+/* ---------- Sleeve + size helpers (values come from the API) ----------
+   Sleeve type  -> attribute.blouseLength  e.g. "Full sleeve", "Half sleeve"
+   Sizes        -> attribute.size          e.g. "38,40,44" or "36 "
+   Nothing is hard-coded: the filter options are built from the products. */
+const SLEEVE_ORDER = ["Half Sleeve", "Full Sleeve"];
+
+const getSleeveLabel = (attr) => {
+  const raw = attr?.blouseLength ?? attr?.sleeve ?? attr?.sleeveType;
+  // lowercase + letters only, so "H / S", "h-s", "H.S" all become "hs"
+  const key = String(raw ?? "").toLowerCase().replace(/[^a-z]/g, "");
+  if (!key) return "";
+  if (/^(h|half|short|ss)/.test(key)) return "Half Sleeve";
+  if (/^(f|full|long|ls)/.test(key)) return "Full Sleeve";
+  return "";
+};
+
+const parseSizes = (raw) =>
+  String(raw ?? "")
+    .split(/[,;/|\s]+/)
+    .map((x) => x.trim().toUpperCase())
+    .filter(Boolean);
+
+const compareSizes = (a, b) => {
+  const na = Number(a);
+  const nb = Number(b);
+  const aNum = !Number.isNaN(na);
+  const bNum = !Number.isNaN(nb);
+  if (aNum && bNum) return na - nb;
+  if (aNum) return -1;
+  if (bNum) return 1;
+  return a.localeCompare(b);
+};
 
 const CATEGORY_VISIBLE_LIMIT = 6;
 const PAGE_SIZE = 12;
@@ -127,7 +156,11 @@ const ProductGrid = ({ onViewDetails }) => {
         setCategories([
           ALL_CATEGORY,
           ...list
-            .filter((c) => c.status === "active" && c.collection === "SAREE")
+            .filter(
+              (c) =>
+                c.status === "active" &&
+                String(c.collection || "").toUpperCase() === "SHIRT"
+            )
             .map((c) => ({ id: c.id, name: c.name })),
         ]);
       } catch (err) {
@@ -250,6 +283,39 @@ const ProductGrid = ({ onViewDetails }) => {
     );
     return [...new Set(all)];
   }, [allProducts, selectedSubcategoryId]);
+
+  // Sleeve + size filter options, built from what the API actually sends.
+  // Each option also carries how many products have it.
+  const { sleeveOptions, sizeOptions } = useMemo(() => {
+    const sleeveCount = new Map();
+    const sizeCount = new Map();
+
+    allProducts.forEach((p) => {
+      const sleeves = new Set();
+      const sizes = new Set();
+      (p.attributes || []).forEach((a) => {
+        const sl = getSleeveLabel(a);
+        if (sl) sleeves.add(sl);
+        parseSizes(a.size).forEach((sz) => sizes.add(sz));
+      });
+      sleeves.forEach((sl) => sleeveCount.set(sl, (sleeveCount.get(sl) || 0) + 1));
+      sizes.forEach((sz) => sizeCount.set(sz, (sizeCount.get(sz) || 0) + 1));
+    });
+
+    const rank = (label) => {
+      const i = SLEEVE_ORDER.indexOf(label);
+      return i === -1 ? SLEEVE_ORDER.length : i;
+    };
+
+    return {
+      sleeveOptions: [...sleeveCount.entries()]
+        .map(([label, count]) => ({ label, count }))
+        .sort((a, b) => rank(a.label) - rank(b.label) || a.label.localeCompare(b.label)),
+      sizeOptions: [...sizeCount.entries()]
+        .map(([label, count]) => ({ label, count }))
+        .sort((a, b) => compareSizes(a.label, b.label)),
+    };
+  }, [allProducts]);
 
   const visibleSidebarCategories = showAllCategories
     ? categories
@@ -442,32 +508,19 @@ const ProductGrid = ({ onViewDetails }) => {
         selectedFabrics.length === 0 ||
         selectedFabrics.some((f) => name.includes(f.toLowerCase()) || desc.includes(f.toLowerCase()));
 
-      // Sleeve: matches the sleeve field if the API sends one, otherwise
-      // the words "half sleeve" / "full sleeve" in the name or description.
-      const matchSleeve =
-        selectedSleeves.length === 0 ||
-        selectedSleeves.some((sl) => {
-          const key = sl.toLowerCase();
-          const short = key.split(" ")[0]; // "half" | "full"
-          return (
-            name.includes(key) ||
-            desc.includes(key) ||
-            (product.attributes || []).some((a) =>
-              String(a.sleeve || a.sleeveType || "").toLowerCase().includes(short)
-            )
-          );
+      // Sleeve + size are checked against the SAME variant, so picking
+      // "Full Sleeve" + "40" only shows shirts that have a full-sleeve
+      // variant that is actually available in size 40.
+      const sleeveFilterOn = selectedSleeves.length > 0;
+      const sizeFilterOn = selectedSizes.length > 0;
+      const matchVariantSpec =
+        (!sleeveFilterOn && !sizeFilterOn) ||
+        (product.attributes || []).some((a) => {
+          const sleeveOk = !sleeveFilterOn || selectedSleeves.includes(getSleeveLabel(a));
+          const sizeOk =
+            !sizeFilterOn || parseSizes(a.size).some((sz) => selectedSizes.includes(sz));
+          return sleeveOk && sizeOk;
         });
-
-      // Size: matches the size field on any variant (e.g. "40").
-      const matchSize =
-        selectedSizes.length === 0 ||
-        (product.attributes || []).some((a) =>
-          selectedSizes.some((sz) =>
-            String(a.size ?? "")
-              .split(/[^0-9]+/)
-              .includes(sz)
-          )
-        );
 
       const matchSearch =
         !search || name.includes(search) || desc.includes(search);
@@ -480,8 +533,7 @@ const ProductGrid = ({ onViewDetails }) => {
         matchSubcategory &&
         matchColor &&
         matchFabric &&
-        matchSleeve &&
-        matchSize &&
+        matchVariantSpec &&
         matchSearch &&
         matchPrice
       );
@@ -628,39 +680,46 @@ const ProductGrid = ({ onViewDetails }) => {
               {priceError && <p className="price-error">{priceError}</p>}
             </div>
 
-            {/* Sleeve Type */}
-            <div className="filter-block">
-              <p className="filter-block-title">Sleeve Type</p>
-              <div className="category-checkbox-list">
-                {SLEEVE_OPTIONS.map((sl) => (
-                  <label key={sl} className="category-checkbox">
-                    <input
-                      type="checkbox"
-                      checked={selectedSleeves.includes(sl)}
-                      onChange={() => toggleSleeve(sl)}
-                    />
-                    <span>{sl}</span>
-                  </label>
-                ))}
+            {/* Sleeve Type — options come from the API (blouseLength) */}
+            {sleeveOptions.length > 0 && (
+              <div className="filter-block">
+                <p className="filter-block-title">Sleeve Type</p>
+                <div className="category-checkbox-list">
+                  {sleeveOptions.map((sl) => (
+                    <label key={sl.label} className="category-checkbox">
+                      <input
+                        type="checkbox"
+                        checked={selectedSleeves.includes(sl.label)}
+                        onChange={() => toggleSleeve(sl.label)}
+                      />
+                      <span>
+                        {sl.label} ({sl.count})
+                      </span>
+                    </label>
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
 
-            {/* Size */}
-            <div className="filter-block">
-              <p className="filter-block-title">Size</p>
-              <div className="price-presets">
-                {SHIRT_SIZES.map((sz) => (
-                  <button
-                    key={sz}
-                    type="button"
-                    className={`preset-btn ${selectedSizes.includes(sz) ? "active" : ""}`}
-                    onClick={() => toggleSize(sz)}
-                  >
-                    {sz}
-                  </button>
-                ))}
+            {/* Size — options come from the API (attribute.size) */}
+            {sizeOptions.length > 0 && (
+              <div className="filter-block">
+                <p className="filter-block-title">Size</p>
+                <div className="price-presets">
+                  {sizeOptions.map((sz) => (
+                    <button
+                      key={sz.label}
+                      type="button"
+                      className={`preset-btn ${selectedSizes.includes(sz.label) ? "active" : ""}`}
+                      onClick={() => toggleSize(sz.label)}
+                      title={`${sz.count} product${sz.count === 1 ? "" : "s"}`}
+                    >
+                      {sz.label}
+                    </button>
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
 
             {/* Categories */}
             <div className="filter-block">
