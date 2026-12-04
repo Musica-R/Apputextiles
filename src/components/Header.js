@@ -79,7 +79,7 @@ const Header = () => {
           <Link to="/" className="logo" aria-label="Appu Textiles - Home">
             <span className="logo-mark">
               <img
-                src="/ass/logo1.png"
+                src="/ass/logoappu.png"
                 alt="Appu Textiles logo"
                 className="logo-img"
                 draggable="false"

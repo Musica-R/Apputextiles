@@ -86,6 +86,20 @@ const getCurrentUserId = () => {
   }
 };
 
+// Favorites are saved per product type. The API tells us the type in
+// product.collection ("SHIRT"), so use that instead of a hard-coded
+// "SAREE" (the old value made the server reject every shirt favorite).
+const getFavoriteType = (product) =>
+  String(product?.collection || "SHIRT").toUpperCase();
+
+const readJsonSafe = async (res) => {
+  try {
+    return await res.json();
+  } catch {
+    return null;
+  }
+};
+
 const ProductGrid = ({ onViewDetails }) => {
   const navigate = useNavigate();
   const { searchTerm, setSearchTerm } = useSearch();
@@ -142,6 +156,7 @@ const ProductGrid = ({ onViewDetails }) => {
   // ---- Favorites (heart button) state ----
   const [favorites, setFavorites] = useState(() => new Set());
   const [favoritePending, setFavoritePending] = useState(() => new Set());
+  const [favoriteError, setFavoriteError] = useState("");
 
   const pillsRef = useRef(null);
 
@@ -253,8 +268,16 @@ const ProductGrid = ({ onViewDetails }) => {
         if (!res.ok) throw new Error("Failed to fetch favorites");
 
         const data = await res.json();
+        // Only SHIRT favorites — a saree with the same id must not light
+        // up the heart on a shirt.
         const favoriteIds = Array.isArray(data.data)
-          ? data.data.map((fav) => fav.productId)
+          ? data.data
+              .filter(
+                (fav) =>
+                  !fav.productType ||
+                  String(fav.productType).toUpperCase() === "SHIRT"
+              )
+              .map((fav) => fav.productId)
           : [];
 
         setFavorites(new Set(favoriteIds));
@@ -425,9 +448,13 @@ const ProductGrid = ({ onViewDetails }) => {
     pillsRef.current.scrollBy({ left: dir * 200, behavior: "smooth" });
   };
 
+  // Heart button. The heart only changes AFTER the server confirms, so
+  // it can never flash red and snap back (that flicker was an optimistic
+  // update being rolled back when the request failed). While a request is
+  // running, extra clicks on the same heart are ignored.
   const toggleFavorite = async (product) => {
     if (!currentUserId) {
-      console.warn("No logged-in user id found in localStorage; can't toggle favorite.");
+      setFavoriteError("Please log in to save favorites.");
       return;
     }
 
@@ -435,43 +462,45 @@ const ProductGrid = ({ onViewDetails }) => {
     if (favoritePending.has(productId)) return;
 
     const wasFavorite = favorites.has(productId);
+    const productType = getFavoriteType(product);
 
-    setFavorites((prev) => {
-      const next = new Set(prev);
-      if (wasFavorite) next.delete(productId);
-      else next.add(productId);
-      return next;
-    });
-
+    setFavoriteError("");
     setFavoritePending((prev) => new Set(prev).add(productId));
 
     try {
+      let res;
       if (wasFavorite) {
-        const res = await fetch(
-          `${API_URL}/favourites/remove-favorites?userId=${currentUserId}&productId=${productId}&productType=saree`,
+        res = await fetch(
+          `${API_URL}/favourites/remove-favorites?userId=${currentUserId}&productId=${productId}&productType=${productType.toLowerCase()}`,
           { method: "GET" }
         );
-        if (!res.ok) throw new Error("Failed to remove favorite");
       } else {
-        const res = await fetch(`${API_URL}/favourites/add-favorites`, {
+        res = await fetch(`${API_URL}/favourites/add-favorites`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             userId: currentUserId,
             productId,
-            productType: "SAREE",
+            productType,
           }),
         });
-        if (!res.ok) throw new Error("Failed to add favorite");
       }
-    } catch (err) {
-      console.error("Favorite toggle failed:", err);
+
+      const body = await readJsonSafe(res);
+      if (!res.ok || body?.success === false) {
+        console.error("Favorite request rejected:", res.status, body);
+        throw new Error(body?.message || `Request failed (${res.status})`);
+      }
+
       setFavorites((prev) => {
         const next = new Set(prev);
-        if (wasFavorite) next.add(productId);
-        else next.delete(productId);
+        if (wasFavorite) next.delete(productId);
+        else next.add(productId);
         return next;
       });
+    } catch (err) {
+      console.error("Favorite toggle failed:", err);
+      setFavoriteError("Couldn't update your favorites. Please try again.");
     } finally {
       setFavoritePending((prev) => {
         const next = new Set(prev);
@@ -480,6 +509,13 @@ const ProductGrid = ({ onViewDetails }) => {
       });
     }
   };
+
+  // Auto-hide the favorites message after a few seconds.
+  useEffect(() => {
+    if (!favoriteError) return undefined;
+    const t = setTimeout(() => setFavoriteError(""), 3500);
+    return () => clearTimeout(t);
+  }, [favoriteError]);
 
   // Filtering + sorting now run over the FULL catalog (allProducts),
   // not just whatever page the server happened to send. This is what
@@ -843,6 +879,12 @@ const ProductGrid = ({ onViewDetails }) => {
               <p style={{ textAlign: "center", color: "red" }}>{error}</p>
             ) : (
               <>
+                {favoriteError && (
+                  <p className="price-error" role="alert">
+                    {favoriteError}
+                  </p>
+                )}
+
                 <div className="product-grid show">
                   {paginatedProducts.map((product) => (
                     <div key={product.id} onDoubleClick={() => handleViewDetails(product)}>
